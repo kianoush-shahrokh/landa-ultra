@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لاندا اولترا | استودیو هوشمند استخراج دانش</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+      --font-scale: 1;
+
+      /* پالت لوکس: ابسیدین + یاقوت سرخ + شامپاینی پلاتینیوم */
+      --crimson: #ff1e42;
+      --crimson-deep: #be123c;
+      --crimson-glow: rgba(255, 30, 66, 0.42);
+      --crimson-bg: rgba(255, 30, 66, 0.11);
+
+      --champagne: #e5c185;
+      --champagne-light: #f6dcb0;
+      --champagne-bg: rgba(229, 193, 133, 0.11);
+
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --violet: #a855f7;
+      --violet-bg: rgba(168, 85, 247, 0.13);
+      --sky: #38bdf8;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #050507;
+      --bg-mesh:
+        radial-gradient(ellipse 75% 45% at 15% -5%, rgba(255, 30, 66, 0.085), transparent 60%),
+        radial-gradient(ellipse 65% 45% at 85% 108%, rgba(229, 193, 133, 0.075), transparent 60%),
+        radial-gradient(circle at 50% 50%, #0b0b10 0%, #050507 100%);
+      --card-bg: rgba(14, 14, 20, 0.8);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+      --surface: rgba(23, 23, 33, 0.82);
+      --surface-solid: #171721;
+      --surface-hover: rgba(34, 34, 48, 0.94);
+      --border: rgba(255, 255, 255, 0.1);
+      --text-main: #f8fafc;
+      --text-muted: #9ca3af;
+      --shadow: 0 30px 75px -18px rgba(0, 0, 0, 0.88);
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f6f3ee;
+      --bg-mesh:
+        radial-gradient(ellipse 70% 45% at 15% -5%, rgba(225, 29, 72, 0.06), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 85% 108%, rgba(180, 130, 60, 0.07), transparent 60%),
+        linear-gradient(180deg, #faf8f4 0%, #efeae0 100%);
+      --card-bg: rgba(255, 254, 251, 0.92);
+      --card-border: rgba(160, 145, 120, 0.3);
+      --card-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+      --surface: rgba(242, 237, 228, 0.88);
+      --surface-solid: #f2ede4;
+      --surface-hover: rgba(233, 226, 214, 0.96);
+      --border: rgba(160, 145, 120, 0.32);
+      --text-main: #181615;
+      --text-muted: #686058;
+      --shadow: 0 22px 55px -14px rgba(45, 38, 28, 0.12);
+      --champagne: #9a6b24;
+      --champagne-light: #b47d2a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-mesh);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+      transition: background 0.4s var(--ease-lux), color 0.3s var(--ease-lux);
+    }
+
+    /* آیکون‌های دو‌رنگ و ظریف SVG */
+    .ico {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+      transition: transform 0.3s var(--ease-lux);
+    }
+    .ico-sm { width: 15px; height: 15px; }
+    .ico-lg { width: 20px; height: 20px; }
+    .ico-sun { color: #fbbf24; filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.45)); }
+    .ico-moon { color: #6366f1; filter: drop-shadow(0 0 5px rgba(99, 102, 241, 0.35)); }
+
+    .cursor-aura {
+      position: fixed;
+      width: 540px;
+      height: 540px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(255, 30, 66, 0.055), rgba(229, 193, 133, 0.035) 45%, transparent 70%);
+      transform: translate(-50%, -50%);
+      z-index: 0;
+    }
+    :root[data-theme="light"] .cursor-aura { opacity: 0.35; }
+
+    button, textarea, input { font-family: inherit; }
+    button { cursor: pointer; border: none; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 99px; }
+
+    /* هدر فوق‌لوکس شیشه‌ای */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 14px 32px;
+      background: var(--card-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid var(--card-border);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-emblem {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #1b1b24, #09090d);
+      border: 1px solid rgba(255, 30, 66, 0.48);
+      color: var(--champagne-light);
+      box-shadow: 0 0 28px rgba(255, 30, 66, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      position: relative;
+    }
+    .brand-emblem::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255, 30, 66, 0.4), transparent 50%, rgba(229, 193, 133, 0.4));
+      z-index: -1;
+    }
+    .brand-title {
+      font-weight: 900;
+      font-size: 1.18rem;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .lux-tag {
+      font-size: 0.62rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: var(--crimson-bg);
+      color: #ff6b81;
+      border: 1px solid rgba(255, 30, 66, 0.35);
+      letter-spacing: 0.8px;
+    }
+    .brand-sub { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--card-highlight);
+      transition: all 0.25s var(--ease-lux);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-hover);
+      border-color: rgba(229, 193, 133, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .font-ctrl {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .font-ctrl button {
+      padding: 7px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: transparent;
+      transition: 0.2s;
+    }
+    .font-ctrl button:hover { color: var(--champagne-light); background: var(--surface-hover); }
+
+    .btn-pdf-lux {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #e11d48, #9f1239);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 6px 22px rgba(225, 29, 72, 0.36);
+      transition: all 0.25s var(--ease-lux);
+    }
+    .btn-pdf-lux:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(225, 29, 72, 0.52); }
+
+    .btn-exam-lux {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 17px;
+      font-size: 0.81rem;
+      font-weight: 900;
+      color: #0b0b0f;
+      background: linear-gradient(135deg, #f6dcb0, #d4a359);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 6px 22px rgba(229, 193, 133, 0.32);
+      transition: all 0.25s var(--ease-lux);
+    }
+    .btn-exam-lux:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(229, 193, 133, 0.48); }
+
+    /* نوار تله‌متری و پیشرفت تسلط */
+    .telemetry-bar {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 11px 24px;
+      background: rgba(10, 10, 15, 0.6);
+      border-bottom: 1px solid var(--card-border);
+      position: relative;
+      z-index: 10;
+      animation: fadeDown 0.45s var(--ease-lux);
+    }
+    :root[data-theme="light"] .telemetry-bar { background: rgba(242, 237, 228, 0.7); }
+    .telemetry-bar.show { display: flex; }
+
+    .tele-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 15px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      box-shadow: var(--card-highlight);
+    }
+    .tele-pill .val { font-weight: 900; font-size: 0.92rem; }
+
+    .mastery-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 4px 15px;
+      background: var(--card-bg);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .mastery-track {
+      width: 95px;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    :root[data-theme="light"] .mastery-track { background: rgba(0, 0, 0, 0.1); }
+    .mastery-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      border-radius: 99px;
+      transition: width 0.4s var(--ease-lux);
+    }
+
+    /* کانتینر مرکزی */
+    .stage-wrapper {
+      width: 100%;
+      max-width: 1080px;
+      margin: 30px auto;
+      padding: 0 22px 85px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      position: relative;
+      z-index: 5;
+    }
+
+    /* کارت ادیتور لوکس */
+    .editor-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(26px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow), var(--card-highlight);
+      position: relative;
+      overflow: hidden;
+      max-height: 860px;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: max-height 0.7s var(--ease-lux),
+                  padding 0.6s var(--ease-lux),
+                  margin 0.6s var(--ease-lux),
+                  opacity 0.45s var(--ease-lux),
+                  transform 0.6s var(--ease-lux),
+                  border-width 0.4s;
+    }
+    .editor-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 16%; right: 16%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--crimson), var(--champagne), transparent);
+    }
+    .editor-card.collapsed {
+      max-height: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      margin-bottom: -24px;
+      opacity: 0;
+      transform: translateY(-24px) scale(0.97);
+      border-width: 0;
+      pointer-events: none;
+    }
+
+    .editor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .editor-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .editor-title .ico { color: var(--crimson); }
+    .editor-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* سوییچ حالت آزمایشی / واقعی */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface);
+      padding: 3px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+    .mode-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      border-radius: 99px;
+      background: transparent;
+      color: var(--text-muted);
+      transition: all 0.25s;
+    }
+    .mode-opt.active.demo {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
+    }
+    .mode-opt.active.live {
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(225, 29, 72, 0.35);
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--champagne-light);
+    }
+
+    /* باکس اسکنر نوری با لیزر قرمز */
+    .scanner-frame {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .scanner-frame:focus-within {
+      border-color: rgba(255, 30, 66, 0.55);
+      box-shadow: 0 0 0 4px rgba(255, 30, 66, 0.08);
+    }
+
+    textarea {
+      display: block;
+      width: 100%;
+      height: 255px;
+      padding: 20px;
+      font-size: calc(0.96rem * var(--font-scale));
+      line-height: 1.95;
+      color: var(--text-main);
+      background: var(--surface);
+      border: none;
+      outline: none;
+      resize: vertical;
+    }
+    textarea::placeholder { color: var(--text-muted); opacity: 0.72; }
+
+    /* لایه انیمیشن اسکن لیزر قرمز فوق‌لوکس */
+    .holo-scanner {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: rgba(5, 4, 7, 0.82);
+      backdrop-filter: blur(4px);
+      z-index: 20;
+      border: 1.5px solid rgba(255, 30, 66, 0.65);
+      border-radius: var(--radius-md);
+    }
+    .holo-scanner.active { display: flex; }
+
+    .holo-mesh {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 30, 66, 0.11) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 30, 66, 0.11) 1px, transparent 1px);
+      background-size: 26px 26px;
+      animation: meshFade 1.8s ease-in-out infinite;
+    }
+    @keyframes meshFade { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.95; } }
+
+    .crimson-laser {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      background: linear-gradient(90deg, transparent 2%, #ff1e42 22%, #fff0f3 50%, #ff1e42 78%, transparent 98%);
+      box-shadow:
+        0 0 18px 4px rgba(255, 30, 66, 0.95),
+        0 0 42px 14px rgba(255, 30, 66, 0.65),
+        0 0 80px 24px rgba(190, 18, 60, 0.45);
+      animation: laserSweep 1.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+    }
+    @keyframes laserSweep {
+      0% { top: 3%; }
+      100% { top: 96%; }
+    }
+
+    .holo-hud {
+      position: relative;
+      z-index: 3;
+      padding: 14px 28px;
+      border-radius: 99px;
+      background: rgba(15, 10, 14, 0.94);
+      border: 1px solid rgba(255, 30, 66, 0.65);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8), 0 0 28px rgba(255, 30, 66, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+    .hud-orb {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 14px var(--crimson);
+      animation: orbPulse 0.75s infinite alternate;
+    }
+    @keyframes orbPulse { from { transform: scale(0.75); opacity: 0.5; } to { transform: scale(1.35); opacity: 1; } }
+
+    /* دکمه‌های پایین ادیتور */
+    .editor-footer {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ignite {
+      flex: 2;
+      min-width: 240px;
+      padding: 16px 26px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(135deg, #ff1e42 0%, #be123c 100%);
+      border: 1px solid rgba(255, 130, 150, 0.35);
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 30px rgba(255, 30, 66, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: all 0.25s var(--ease-lux);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-ignite:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 38px rgba(255, 30, 66, 0.54);
+    }
+    .btn-ignite:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn-sample {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 20px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--champagne-light);
+      background: var(--champagne-bg);
+      border: 1px solid rgba(229, 193, 133, 0.4);
+      border-radius: var(--radius-md);
+      transition: all 0.2s;
+    }
+    .btn-sample:hover { background: rgba(229, 193, 133, 0.2); transform: translateY(-1px); }
+
+    .btn-wipe {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 18px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      transition: all 0.2s;
+    }
+    .btn-wipe:hover { color: var(--crimson); border-color: var(--crimson); background: var(--crimson-bg); }
+
+    /* نوار کشویی (Accordion) پس از اسکن برای مشاهده کل متن */
+    .collapsed-dock {
+      display: none;
+      flex-direction: column;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(229, 193, 133, 0.42);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow), var(--card-highlight);
+      overflow: hidden;
+      animation: fadeDown 0.5s var(--ease-lux);
+    }
+    .collapsed-dock.show { display: flex; }
+
+    .dock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 22px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .dock-header:hover { background: rgba(229, 193, 133, 0.06); }
+
+    .dock-text {
+      flex: 1;
+      min-width: 220px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      overflow: hidden;
+    }
+    .dock-text span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dock-text strong { color: var(--champagne-light); flex-shrink: 0; }
+
+    .dock-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .dock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-toggle-drawer {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--champagne-light);
+      background: var(--champagne-bg);
+      border: 1px solid rgba(229, 193, 133, 0.35);
+      border-radius: var(--radius-sm);
+      transition: all 0.2s;
+    }
+    .btn-toggle-drawer:hover { background: rgba(229, 193, 133, 0.22); }
+    .collapsed-dock.drawer-open .chevron-ico { transform: rotate(180deg); }
+
+    .btn-reopen {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 15px;
+      font-size: 0.79rem;
+      font-weight: 800;
+      color: var(--text-main);
+      background: var(--surface);
+      border: 1px solid rgba(229, 193, 133, 0.48);
+      border-radius: var(--radius-sm);
+      transition: all 0.2s var(--ease-lux);
+    }
+    .btn-reopen:hover { background: var(--champagne-bg); color: var(--champagne-light); transform: translateY(-1px); }
+
+    /* محتوای کشویی متن کامل */
+    .dock-drawer {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.55s var(--ease-lux), opacity 0.35s ease, padding 0.4s ease;
+      background: var(--surface);
+      border-top: 0px solid var(--border);
+      padding: 0 24px;
+    }
+    .collapsed-dock.drawer-open .dock-drawer {
+      max-height: 500px;
+      opacity: 1;
+      overflow-y: auto;
+      border-top: 1px solid var(--border);
+      padding: 18px 24px 22px;
+    }
+    .dock-full-text {
+      font-size: calc(0.92rem * var(--font-scale));
+      line-height: 2;
+      color: var(--text-main);
+      white-space: pre-wrap;
+    }
+
+    /* کانتینر آبشاری خروجی‌ها */
+    .cascade-deck {
+      display: none;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .cascade-deck.show { display: flex; }
+
+    .lux-module {
+      background: var(--card-bg);
+      backdrop-filter: blur(24px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow), var(--card-highlight);
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    .cascade-deck.show .lux-module.mod-1 { animation: luxReveal 0.55s var(--ease-lux) 0.05s forwards; }
+    .cascade-deck.show .lux-module.mod-2 { animation: luxReveal 0.55s var(--ease-lux) 0.22s forwards; }
+    .cascade-deck.show .lux-module.mod-3 { animation: luxReveal 0.55s var(--ease-lux) 0.38s forwards; }
+
+    @keyframes luxReveal { to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: translateY(0); } }
+
+    .mod-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .mod-title {
+      font-size: 1.06rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mod-icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--crimson-bg);
+      color: #ff6b81;
+      border: 1px solid rgba(255, 30, 66, 0.38);
+      display: grid;
+      place-items: center;
+    }
+    .mod-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 13px;
+      border-radius: 99px;
+      background: var(--surface);
+      color: var(--champagne-light);
+      border: 1px solid var(--border);
+    }
+
+    /* دکمه مشترک «یاد گرفتم» روی همه کارت‌ها */
+    .mini-act {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      font-size: 0.71rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      transition: all 0.18s;
+    }
+    .mini-act:hover { color: var(--text-main); border-color: var(--champagne); }
+    .mini-act.is-mastered {
+      color: var(--emerald);
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+    }
+    .mini-act.is-starred {
+      color: var(--champagne-light);
+      border-color: var(--champagne);
+      background: var(--champagne-bg);
+    }
+
+    /* ماژول ۱: واژه‌نامه تخصصی */
+    .terms-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 13px;
+    }
+    .term-tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 15px 18px;
+      font-size: calc(0.86rem * var(--font-scale));
+      line-height: 1.75;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 3px solid var(--champagne);
+      border-radius: var(--radius-md);
+      transition: all 0.25s var(--ease-lux);
+    }
+    .term-tile:hover {
+      transform: translateY(-3px);
+      background: var(--surface-hover);
+      border-color: rgba(229, 193, 133, 0.5);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+    }
+    .term-tile.mastered {
+      opacity: 0.72;
+      border-right-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.06);
+    }
+    .term-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .term-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--champagne-light);
+      font-weight: 900;
+      font-size: calc(0.92rem * var(--font-scale));
+    }
+
+    /* ماژول ۲: گزاره‌های استنادی */
+    .tools-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-wrap .ico {
+      position: absolute;
+      right: 12px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-box {
+      padding: 6px 34px 6px 14px;
+      font-size: 0.8rem;
+      color: var(--text-main);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      outline: none;
+      width: 195px;
+      transition: all 0.2s;
+    }
+    .search-box:focus { border-color: var(--crimson); width: 235px; }
+
+    .seg-control {
+      display: flex;
+      gap: 4px;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .seg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+    .seg-btn.active {
+      background: var(--crimson);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(255, 30, 66, 0.42);
+    }
+
+    .lines-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .stmt-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px 20px;
+      font-size: calc(0.93rem * var(--font-scale));
+      line-height: 1.85;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--champagne);
+      border-radius: var(--radius-md);
+      transition: all 0.22s var(--ease-lux);
+    }
+    .stmt-card:hover { transform: translateX(-4px); background: var(--surface-hover); }
+    .stmt-card.trap { border-right-color: var(--crimson); }
+    .stmt-card.causality { border-right-color: var(--sky); }
+    .stmt-card.mastered {
+      opacity: 0.72;
+      border-right-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.06);
+    }
+
+    .stmt-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .stmt-left-tags { display: flex; align-items: center; gap: 8px; }
+    .stmt-id {
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 2px 10px;
+      border-radius: 6px;
+      background: var(--card-bg);
+      color: var(--champagne-light);
+      border: 1px solid var(--border);
+    }
+    .stmt-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border-radius: 6px;
+    }
+    .b-trap { color: #ff8598; background: var(--crimson-bg); border: 1px solid rgba(255, 30, 66, 0.35); }
+    :root[data-theme="light"] .b-trap { color: #be123c; }
+    .b-causal { color: var(--sky); background: rgba(56, 189, 248, 0.13); }
+    .b-def { color: var(--champagne-light); background: var(--champagne-bg); }
+
+    .stmt-actions { display: flex; align-items: center; gap: 6px; }
+
+    .trap-callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #ffc2cc;
+      background: var(--crimson-bg);
+      border-radius: 8px;
+      border-right: 3px solid var(--crimson);
+    }
+    .trap-callout .ico { margin-top: 3px; color: var(--crimson); }
+    :root[data-theme="light"] .trap-callout { color: #9f1239; }
+
+    /* ماژول ۳: فلش‌کارت‌های سه‌بعدی */
+    .cards-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .flip-card {
+      height: 205px;
+      cursor: pointer;
+      user-select: none;
+      perspective: 1200px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s var(--ease-lux);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      transition: opacity 0.25s ease, visibility 0.25s ease, border-color 0.25s ease;
+    }
+    .flip-front {
+      background: var(--surface-solid);
+      transform: rotateY(0deg);
+      opacity: 1;
+      visibility: visible;
+      z-index: 2;
+    }
+    .flip-card:hover .flip-front { border-color: rgba(255, 30, 66, 0.5); }
+    .flip-card.mastered .flip-front {
+      border-color: rgba(16, 185, 129, 0.6);
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.08), var(--surface-solid));
+    }
+    .flip-back {
+      background: linear-gradient(145deg, #0d261e, #0e0e14);
+      border-color: rgba(16, 185, 129, 0.55);
+      transform: rotateY(180deg);
+      opacity: 0;
+      visibility: hidden;
+      z-index: 1;
+    }
+    :root[data-theme="light"] .flip-back { background: linear-gradient(145deg, #ecfdf5, #ffffff); }
+    .flip-card.flipped .flip-front { opacity: 0; visibility: hidden; z-index: 1; }
+    .flip-card.flipped .flip-back { opacity: 1; visibility: visible; z-index: 2; }
+
+    .fc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .fc-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--champagne-light);
+    }
+    .flip-back .fc-label { color: var(--emerald); }
+    .fc-body {
+      font-size: calc(0.9rem * var(--font-scale));
+      font-weight: 700;
+      line-height: 1.7;
+      color: var(--text-main);
+      overflow-y: auto;
+      margin: 8px 0;
+    }
+    .fc-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .fc-hint { display: inline-flex; align-items: center; gap: 4px; }
+
+    .toast-host { position: fixed; top: 22px; left: 50%; transform: translateX(-50%); z-index: 160; }
+    .toast {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #fff;
+      background: #121218;
+      border: 1px solid rgba(229, 193, 133, 0.5);
+      border-radius: 99px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+    }
+    .toast.error { border-color: var(--crimson); background: #3b0812; }
+    .toast.ok { border-color: var(--emerald); background: #063d2d; }
+  </style>
+</head>
+
+<body>
+  <div class="cursor-aura" id="cursor-aura"></div>
+
+  <!-- هدر فوق‌لوکس -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-emblem">
+        <svg class="ico ico-lg" viewBox="0 0 24 24">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" fill="currentColor" fill-opacity="0.22"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">
+          <span>لاندا</span>
+          <span class="lux-tag">ULTRA STUDIO</span>
+        </div>
+        <div class="brand-sub">استودیو هوشمند استخراج دانش، تله‌یابی و مرور فعال</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="font-ctrl" title="تنظیم اندازه فونت">
+        <button type="button" onclick="adjustFont(-0.08)">A-</button>
+        <button type="button" onclick="adjustFont(0.08)">A+</button>
+      </div>
+      <button class="btn-exam-lux" id="btn-go-exam" onclick="window.location.href='exam.html'">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="currentColor" fill-opacity="0.25"/></svg>
+        <span>آزمون کنکوری</span>
+      </button>
+      <button class="btn-pdf-lux" id="btn-pdf" onclick="exportToPDF()">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity="0.2"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>خروجی PDF</span>
+      </button>
+      <button class="btn-ghost" id="btn-md" style="display:none;" onclick="copyAllMarkdown()">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" fill="currentColor" fill-opacity="0.16"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>کپی جزوه</span>
+      </button>
+      <button class="btn-ghost" id="btn-json" style="display:none;" onclick="saveData()">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>JSON</span>
+      </button>
+      <button class="btn-ghost" id="btn-theme-toggle" onclick="toggleTheme()"></button>
+    </div>
+  </header>
+
+  <!-- نوار تله‌متری و میزان تسلط -->
+  <section class="telemetry-bar" id="stats-strip">
+    <div class="tele-pill">
+      <svg class="ico ico-sm" style="color: var(--champagne-light);" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" fill="currentColor" fill-opacity="0.18"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>واژگان:</span> <span class="val" id="stat-terms" style="color: var(--champagne-light);">۰</span>
+    </div>
+    <div class="tele-pill">
+      <svg class="ico ico-sm" style="color: var(--text-main);" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="currentColor" fill-opacity="0.12"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/></svg>
+      <span>گزاره‌ها:</span> <span class="val" id="stat-lines" style="color: var(--text-main);">۰</span>
+    </div>
+    <div class="tele-pill">
+      <svg class="ico ico-sm" style="color: #ff6b81;" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" fill="currentColor" fill-opacity="0.18"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span>تله‌ها:</span> <span class="val" id="stat-traps" style="color: #ff6b81;">۰</span>
+    </div>
+    <div class="tele-pill">
+      <svg class="ico ico-sm" style="color: var(--emerald);" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3" fill="currentColor" fill-opacity="0.16"/><path d="M2 10h20"/></svg>
+      <span>کارت‌ها:</span> <span class="val" id="stat-cards" style="color: var(--emerald);">۰</span>
+    </div>
+    <div class="mastery-wrap">
+      <svg class="ico ico-sm" style="color: var(--emerald);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.18"/><polyline points="9 12 11.2 14.2 15.5 9.8"/></svg>
+      <span>تسلط کل: <strong id="mastery-pct" style="color: var(--emerald);">۰٪</strong></span>
+      <div class="mastery-track"><div class="mastery-fill" id="mastery-fill"></div></div>
+    </div>
+  </section>
+
+  <!-- صحنه مرکزی -->
+  <main class="stage-wrapper">
+    <!-- مرحله اول: ادیتور ورود متن با لیزر اسکن قرمز -->
+    <section class="editor-card" id="input-stage-card">
+      <div class="editor-top">
+        <h2 class="editor-title">
+          <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" fill="currentColor" fill-opacity="0.2"/></svg>
+          <span>ورود متن درسی یا جزوه</span>
+        </h2>
+        <div class="editor-controls">
+          <div class="mode-switch">
+            <button type="button" class="mode-opt active demo" id="mode-demo" onclick="setEngineMode('demo')">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-3L14 9.5V3" fill="currentColor" fill-opacity="0.2"/></svg>
+              <span>حالت آزمایشی (۰ توکن)</span>
+            </button>
+            <button type="button" class="mode-opt live" id="mode-live" onclick="setEngineMode('live')">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.16"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span>سرور واقعی (API)</span>
+            </button>
+          </div>
+          <span class="meta-chip" id="word-counter">۰ کلمه</span>
+        </div>
+      </div>
+
+      <div class="scanner-frame">
+        <textarea id="input-text" oninput="updateWordCount()" placeholder="متن درسی خود را اینجا وارد کنید، یا از متن آزمایشی آماده برای تست بدون مصرف توکن استفاده کنید..."></textarea>
+
+        <!-- انیمیشن لیزر اسکن قرمز -->
+        <div class="holo-scanner" id="scanner-overlay">
+          <div class="holo-mesh"></div>
+          <div class="crimson-laser"></div>
+          <div class="holo-hud">
+            <span class="hud-orb"></span>
+            <span id="scanner-msg">در حال اسکن نوری قرمز و استخراج ساختار دانش...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-footer">
+        <button type="button" class="btn-ignite" id="btn-submit" onclick="executeIngestion()">
+          <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+          <span>ثبت و اسکن لیزری متن</span>
+        </button>
+        <button type="button" class="btn-sample" onclick="fillSampleText()">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z" fill="currentColor" fill-opacity="0.25"/></svg>
+          <span>متن آزمایشی</span>
+        </button>
+        <button type="button" class="btn-wipe" onclick="clearInputOnly()">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" fill="currentColor" fill-opacity="0.14"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          <span>پاکسازی</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- نوار کشویی (Accordion) پس از اسکن شامل کل متن -->
+    <section class="collapsed-dock" id="collapsed-bar">
+      <div class="dock-header" onclick="toggleDockDrawer()">
+        <div class="dock-text">
+          <svg class="ico" style="color: var(--emerald);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.18"/><polyline points="9 12 11.2 14.2 15.5 9.8"/></svg>
+          <strong>متن اسکن شد:</strong>
+          <span id="collapsed-preview-text"></span>
+        </div>
+        <div class="dock-controls">
+          <span class="dock-badge" id="dock-mode-badge">حالت آزمایشی (۰ توکن)</span>
+          <button type="button" class="btn-toggle-drawer" id="btn-drawer-label">
+            <svg class="ico ico-sm chevron-ico" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            <span id="drawer-btn-text">مشاهده کل متن</span>
+          </button>
+          <button type="button" class="btn-reopen" onclick="event.stopPropagation(); expandEditorForEdit();">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" fill="currentColor" fill-opacity="0.2"/></svg>
+            <span>ویرایش و ثبت مجدد</span>
+          </button>
+        </div>
+      </div>
+      <div class="dock-drawer" id="dock-drawer">
+        <div class="dock-full-text" id="dock-full-text"></div>
+      </div>
+    </section>
+
+    <!-- نتایج آبشاری: ۱. واژه‌نامه -> ۲. گزاره‌ها -> ۳. فلش‌کارت‌ها -->
+    <div class="cascade-deck" id="results-cascade">
+
+      <!-- ۱. واژه‌نامه تخصصی -->
+      <section class="lux-module mod-1">
+        <div class="mod-head">
+          <h3 class="mod-title">
+            <span class="mod-icon-box">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" fill="currentColor" fill-opacity="0.18"/></svg>
+            </span>
+            <span>۱. واژه‌نامه تخصصی متن (Key Terms)</span>
+          </h3>
+          <span class="mod-chip" id="badge-terms-count">۰ واژه</span>
+        </div>
+        <div class="terms-matrix" id="terms-stream"></div>
+      </section>
+
+      <!-- ۲. گزاره‌های استنادی -->
+      <section class="lux-module mod-2">
+        <div class="mod-head">
+          <h3 class="mod-title">
+            <span class="mod-icon-box">
+              <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.14"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+            </span>
+            <span>۲. گزاره‌های استنادی و تله‌های کنکوری (L-Tags)</span>
+          </h3>
+          <div class="tools-row">
+            <div class="search-wrap">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="currentColor" fill-opacity="0.1"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" class="search-box" id="line-search" oninput="renderLinesSection()" placeholder="جستجو در گزاره‌ها...">
+            </div>
+            <div class="seg-control">
+              <button type="button" class="seg-btn active" onclick="setLineFilter('all', this)">همه</button>
+              <button type="button" class="seg-btn" onclick="setLineFilter('trap', this)">تله‌ها</button>
+              <button type="button" class="seg-btn" onclick="setLineFilter('starred', this)">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="currentColor" fill-opacity="0.25"/></svg>
+                <span>ستاره‌دار</span>
+              </button>
+              <button type="button" class="seg-btn" onclick="setLineFilter('other', this)">نکات</button>
+            </div>
+          </div>
+        </div>
+        <div class="lines-stack" id="lines-stream"></div>
+      </section>
+
+      <!-- ۳. فلش‌کارت‌های سه‌بعدی -->
+      <section class="lux-module mod-3">
+        <div class="mod-head">
+          <h3 class="mod-title">
+            <span class="mod-icon-box">
+              <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3" fill="currentColor" fill-opacity="0.18"/><path d="M2 10h20"/></svg>
+            </span>
+            <span>۳. فلش‌کارت‌های سه‌بعدی مرور فعال</span>
+          </h3>
+          <div class="tools-row">
+            <button type="button" class="btn-ghost" onclick="shuffleFlashcards()">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+              <span>بر زدن کارت‌ها</span>
+            </button>
+            <button type="button" class="btn-ghost" onclick="flipAllCards()">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              <span>چرخش همه</span>
+            </button>
+          </div>
+        </div>
+        <div class="cards-matrix" id="flashcards-stream"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="toast-host" id="toast-host"></div>
+
+  <script>
+    const API_BASE = "http://127.0.0.1:8000/api/v1";
+    let engineMode = "demo";
+    let currentData = null;
+    let activeLineFilter = "all";
+    let fontScale = 1;
+    let allFlipped = false;
+
+    const masteredLines = new Set();
+    const masteredTerms = new Set();
+    const masteredCards = new Set();
+    const starredIds = new Set();
+
+    const $ = (id) => document.getElementById(id);
+    const toFa = (n) => Number(n).toLocaleString("fa-IR");
+
+    // مجموعه آیکون‌های دو‌رنگ و شکیل SVG
+    const SVG = {
+      sun: `<svg class="ico ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor" fill-opacity="0.35"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>`,
+      moon: `<svg class="ico ico-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor" fill-opacity="0.28"/><path d="M19 3v3M17.5 4.5h3" stroke-width="1.6"/></svg>`,
+      check: `<svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.2"/><polyline points="9 12 11.2 14.2 15.5 9.8"/></svg>`,
+      circle: `<svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/></svg>`,
+      star: `<svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+      starFill: `<svg class="ico ico-sm" style="fill:currentColor;" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+      copy: `<svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" fill="currentColor" fill-opacity="0.15"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+      alert: `<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" fill="currentColor" fill-opacity="0.2"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+      link: `<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
+      pin: `<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" fill="currentColor" fill-opacity="0.18"/><circle cx="12" cy="10" r="3"/></svg>`,
+      tag: `<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" fill="currentColor" fill-opacity="0.2"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>`,
+      help: `<svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.18"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+      bulb: `<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" fill="currentColor" fill-opacity="0.22"/></svg>`,
+      rotate: `<svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>`
+    };
+
+    const SAMPLE_PARAGRAPH = "ساختار مولکولی دئوکسی‌ریبونوکلئیک اسید (DNA) از دو رشته پلی‌نوکلئوتیدی ناهمسو و آنتی‌پارالل تشکیل شده است که به دور یک محور مرکزی پیچیده و مارپیچ دوگانه را پدید می‌آورند. در هر نوکلئوتید، یک گروه فسفات، یک قند پنتوز از نوع دئوکسی‌ریبوز و یکی از بازهای آلی نیتروژن‌دار پورینی (آدنین و گوانین) یا پیریمیدینی (تیمین و سیتوزین) حضور دارد. پیوندهای کووالانسی فسفودی‌استر میان کربن ۳ پریم و ۵ پریم قندهای مجاور، ستون فقرات پایدار هر رشته را می‌سازند. دو رشته مکمل توسط پیوندهای هیدروژنی اختصاصی به هم متصل می‌شوند؛ به طوری که آدنین منحصراً با دو پیوند هیدروژنی در برابر تیمین و گوانین با سه پیوند هیدروژنی در برابر سیتوزین قرار می‌گیرد. سرانجام، ماکرومولکول طویل دنا در یاخته‌های یوکاریوتی با پیچیدن به دور اکتامرهای پروتئین‌های بازی هیستون، واحدهای نوکلئوزومی را تشکیل داده و ساختار کروماتین را شکل می‌دهد.";
+
+    const MOCK_RESPONSE = {
+      key_terms: [
+        { term: "آنتی‌پارالل (ناهمسو)", definition: "قرار گرفتن دو رشته پلی‌نوکلئوتیدی در خلاف جهت یکدیگر (سر ۵ پریم به ۳ پریم در برابر ۳ پریم به ۵ پریم)." },
+        { term: "پیوند فسفودی‌استر", definition: "پیوند کووالانسی میان گروه فسفات و کربن‌های ۳ پریم و ۵ پریم قند دئوکسی‌ریبوز در نوکلئوتیدهای مجاور." },
+        { term: "بازهای پورینی", definition: "بازهای آلی نیتروژن‌دار دوحلقه‌ای شامل آدنین (A) و گوانین (G)." },
+        { term: "بازهای پیریمیدینی", definition: "بازهای آلی نیتروژن‌دار تک‌حلقه‌ای شامل تیمین (T) و سیتوزین (C) در مولکول دنا." },
+        { term: "نوکلئوزوم", definition: "واحد تکرارشونده ساختار کروماتین که از پیچیدن مولکول دنا به دور اکتامر پروتئین‌های هیستونی تشکیل می‌شود." },
+        { term: "پروتئین‌های هیستون", definition: "پروتئین‌های بازی با بار مثبت که به فشرده‌سازی و سازمان‌دهی دنا در یاخته‌های یوکاریوتی کمک می‌کنند." }
+      ],
+      lines: [
+        { id: "L1", text: "مولکول دئوکسی‌ریبونوکلئیک اسید (DNA) از دو رشته پلی‌نوکلئوتیدی ناهمسو و آنتی‌پارالل تشکیل شده است." },
+        { id: "L2", text: "دو رشته پلی‌نوکلئوتیدی به دور یک محور مرکزی پیچیده و ساختار مارپیچ دوگانه را پدید می‌آورند." },
+        { id: "L3", text: "هر نوکلئوتید دنا شامل یک گروه فسفات، یک قند پنتوز دئوکسی‌ریبوز و یک باز آلی نیتروژن‌دار است." },
+        { id: "L4", text: "بازهای آلی دنا به دو گروه پورینی (آدنین و گوانین) و پیریمیدینی (تیمین و سیتوزین) تقسیم می‌شوند." },
+        { id: "L5", text: "پیوندهای کووالانسی فسفودی‌استر میان کربن ۳ پریم و ۵ پریم قندهای مجاور، ستون فقرات هر رشته را می‌سازند." },
+        { id: "L6", text: "آدنین منحصراً با دو پیوند هیدروژنی در برابر تیمین و گوانین با سه پیوند هیدروژنی در برابر سیتوزین قرار می‌گیرد." },
+        { id: "L7", text: "دنا در یاخته‌های یوکاریوتی با پیچیدن به دور اکتامرهای پروتئین‌های هیستون، واحدهای نوکلئوزومی را تشکیل می‌دهد." }
+      ],
+      highlights: [
+        { line_ids: ["L1"], type: "definition", reason: "تعریف ساختار دو رشته‌ای و جهت‌گیری معکوس رشته‌های DNA." },
+        { line_ids: ["L5"], type: "causality", reason: "عامل استحکام ستون فقرات قند-فسفات، پیوند اشتراکی (کووالانسی) فسفودی‌استر است نه هیدروژنی." },
+        { line_ids: ["L6"], type: "trap", reason: "قید «منحصراً» و تعداد پیوندهای هیدروژنی (۲ پیوند A=T و ۳ پیوند G≡C) از پرتکرارترین تله‌های طراحان است." },
+        { line_ids: ["L7"], type: "trap", reason: "وجود پروتئین‌های هیستون و تشکیل نوکلئوزوم ویژه یاخته‌های یوکاریوتی است (در پروکاریوت‌ها وجود ندارد)." }
+      ],
+      flashcards: [
+        { front: "ستون فقرات هر رشته دنا توسط چه پیوندی و میان کدام کربن‌ها تشکیل می‌شود؟", back: "توسط پیوند کووالانسی فسفودی‌استر میان کربن‌های ۳ پریم و ۵ پریم قندهای دئوکسی‌ریبوز مجاور.", line_ref: "L5" },
+        { front: "تعداد پیوندهای هیدروژنی میان جفت‌بازهای مکمل در DNA چگونه است؟", back: "آدنین با ۲ پیوند هیدروژنی به تیمین و گوانین با ۳ پیوند هیدروژنی به سیتوزین متصل می‌شود.", line_ref: "L6" },
+        { front: "واحد نوکلئوزومی در یاخته‌های یوکاریوتی چگونه شکل می‌گیرد؟", back: "از پیچیدن مولکول طویل دنا به دور اکتامرهای پروتئین‌های بازی هیستون.", line_ref: "L7" },
+        { front: "بازهای پورینی و پیریمیدینی موجود در ساختار DNA کدام‌اند؟", back: "پورینی: آدنین و گوانین | پیریمیدینی: تیمین و سیتوزین.", line_ref: "L4" }
+      ],
+      questions: [
+        {
+          id: "Q1",
+          question_text: "کدام عبارت درباره ساختار مولکول DNA در یاخته‌های یوکاریوتی صحیح است؟",
+          options: [
+            "پیوندهای هیدروژنی میان کربن‌های ۳ و ۵ قندهای مجاور، ستون فقرات هر رشته را می‌سازند.",
+            "در ساختار نوکلئوزوم‌ها، پروتئین‌های هیستون به دور مولکول حلقوی دنا می‌پیچند.",
+            "باز پورینی آدنین منحصراً با دو پیوند هیدروژنی در برابر باز پیریمیدینی تیمین قرار می‌گیرد.",
+            "هر نوکلئوتید دنا دارای دو گروه فسفات و یک قند پنج‌کربنه از نوع ریبوز است."
+          ],
+          correct_option_index: 2,
+          source_line_ids: ["L6"],
+          explanation: "طبق گزاره L6، آدنین (باز پورینی) منحصراً با دو پیوند هیدروژنی در برابر تیمین (باز پیریمیدینی) قرار می‌گیرد."
+        }
+      ]
+    };
+
+    document.addEventListener("mousemove", (e) => {
+      const aura = $("cursor-aura");
+      if (aura) {
+        aura.style.left = e.clientX + "px";
+        aura.style.top = e.clientY + "px";
+      }
+    });
+
+    function toast(msg, type = "ok") {
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      el.innerHTML = `${type === "ok" ? SVG.check : SVG.alert}<span>${msg}</span>`;
+      $("toast-host").appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    function adjustFont(delta) {
+      fontScale = Math.min(1.28, Math.max(0.84, fontScale + delta));
+      document.documentElement.style.setProperty("--font-scale", fontScale.toFixed(2));
+    }
+
+    function updateThemeBtnUI() {
+      const theme = document.documentElement.getAttribute("data-theme");
+      $("btn-theme-toggle").innerHTML = theme === "dark"
+        ? `${SVG.sun}<span>تم شیری</span>`
+        : `${SVG.moon}<span>تم تاریک</span>`;
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme");
+      const nextTheme = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", nextTheme);
+      updateThemeBtnUI();
+      try { localStorage.setItem("landa_theme", nextTheme); } catch (_) {}
+    }
+
+    function toggleDockDrawer() {
+      const dock = $("collapsed-bar");
+      const isOpen = dock.classList.toggle("drawer-open");
+      $("drawer-btn-text").textContent = isOpen ? "بستن متن" : "مشاهده کل متن";
+    }
+
+    function setEngineMode(mode) {
+      engineMode = mode;
+      $("mode-demo").classList.toggle("active", mode === "demo");
+      $("mode-live").classList.toggle("active", mode === "live");
+      toast(mode === "demo" ? "حالت آزمایشی فعال شد (بدون مصرف توکن)" : "حالت اتصال به سرور واقعی فعال شد", "ok");
+    }
+
+    function updateWordCount() {
+      const val = $("input-text").value.trim();
+      const count = val ? val.split(/\s+/).length : 0;
+      $("word-counter").textContent = `${toFa(count)} کلمه`;
+    }
+
+    function fillSampleText() {
+      $("input-text").value = SAMPLE_PARAGRAPH;
+      updateWordCount();
+      toast("متن آزمایشی استاندارد بارگذاری شد.", "ok");
+    }
+
+    (function initStudio() {
+      try {
+        const savedTheme = localStorage.getItem("landa_theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (_) {}
+      updateThemeBtnUI();
+      $("input-text").value = SAMPLE_PARAGRAPH;
+      updateWordCount();
+    })();
+
+    function clearInputOnly() {
+      $("input-text").value = "";
+      updateWordCount();
+      $("input-text").focus();
+    }
+
+    function expandEditorForEdit() {
+      $("collapsed-bar").classList.remove("show", "drawer-open");
+      $("drawer-btn-text").textContent = "مشاهده کل متن";
+      $("input-stage-card").classList.remove("collapsed");
+      setTimeout(() => $("input-text").focus(), 320);
+    }
+
+    function buildDynamicMockData(rawText) {
+      if (rawText.includes("دئوکسی‌ریبونوکلئیک") || rawText.includes("آنتی‌پارالل")) {
+        return JSON.parse(JSON.stringify(MOCK_RESPONSE));
+      }
+      const sentences = rawText.split(/[.!؟\n]+/).map(s => s.trim()).filter(s => s.length > 8);
+      const lines = sentences.map((s, idx) => ({ id: `L${idx + 1}`, text: s + "." }));
+      const highlights = lines.map((l, idx) => {
+        const hasTrap = /(همواره|فقط|منحصراً|تمامی|هرگز|بدون)/.test(l.text);
+        return {
+          line_ids: [l.id],
+          type: hasTrap ? "trap" : (idx % 2 === 0 ? "definition" : "causality"),
+          reason: hasTrap
+            ? "وجود قیدهای انحصاری یا قطعی در این گزاره می‌تواند دستمایه طراحی تله کنکوری باشد."
+            : "نکته کلیدی و مفهومی استخراج‌شده از متن مرجع."
+        };
+      });
+      const words = rawText.split(/\s+/).filter(w => w.length > 5);
+      const key_terms = [...new Set(words)].slice(0, 6).map(w => {
+        const clean = w.replace(/[،.():؛]/g, "");
+        return { term: clean, definition: `اصطلاح تخصصی استخراج‌شده از متن پیرامون «${clean}».` };
+      });
+      const flashcards = lines.slice(0, 4).map(l => ({
+        front: `نکته کلیدی و مفهومی مطرح‌شده در گزاره ${l.id} چیست؟`,
+        back: l.text,
+        line_ref: l.id
+      }));
+      return { key_terms, lines, highlights, flashcards, questions: MOCK_RESPONSE.questions };
+    }
+
+    async function executeIngestion() {
+      const text = $("input-text").value.trim();
+      if (!text) return toast("لطفاً ابتدا متن را وارد کنید.", "error");
+
+      const btn = $("btn-submit");
+      btn.disabled = true;
+      masteredLines.clear();
+      masteredTerms.clear();
+      masteredCards.clear();
+      starredIds.clear();
+      allFlipped = false;
+
+      $("results-cascade").classList.remove("show");
+      $("stats-strip").classList.remove("show");
+      $("scanner-msg").textContent = engineMode === "demo"
+        ? "اسکن لیزری قرمز در حالت آزمایشی (۰ توکن)..."
+        : "در حال اسکن لیزری و ارتباط با موتور هوش مصنوعی...";
+      $("scanner-overlay").classList.add("active");
+
+      const minVisualScan = new Promise(resolve => setTimeout(resolve, 1750));
+
+      try {
+        if (engineMode === "demo") {
+          await minVisualScan;
+          currentData = buildDynamicMockData(text);
+        } else {
+          const fetchReq = fetch(`${API_BASE}/ingest`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ raw_text: text })
+          });
+          const [res] = await Promise.all([fetchReq, minVisualScan]);
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.detail || "خطا در ارتباط با سرور");
+          }
+          currentData = await res.json();
+        }
+
+        activeLineFilter = "all";
+        $("line-search").value = "";
+        document.querySelectorAll(".seg-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+
+        try {
+          localStorage.setItem("landa_study_data", JSON.stringify(currentData));
+          localStorage.removeItem("landa_exam_progress");
+        } catch (_) {}
+
+        $("scanner-overlay").classList.remove("active");
+        $("input-stage-card").classList.add("collapsed");
+
+        // قرار دادن پیش‌نمایش و کل متن کامل در کشو
+        $("collapsed-preview-text").textContent = text.slice(0, 80) + (text.length > 80 ? "..." : "");
+        $("dock-full-text").textContent = text;
+        $("collapsed-bar").classList.remove("drawer-open");
+        $("drawer-btn-text").textContent = "مشاهده کل متن";
+        $("dock-mode-badge").textContent = engineMode === "demo" ? "حالت آزمایشی (۰ توکن)" : "سرور واقعی (API)";
+
+        setTimeout(() => {
+          $("collapsed-bar").classList.add("show");
+          renderAllResults();
+          $("stats-strip").classList.add("show");
+          $("results-cascade").classList.add("show");
+          $("btn-go-exam").style.display = "inline-flex";
+          $("btn-pdf").style.display = "inline-flex";
+          $("btn-md").style.display = "inline-flex";
+          $("btn-json").style.display = "inline-flex";
+        }, 420);
+
+        toast(engineMode === "demo" ? "اسکن آزمایشی با موفقیت انجام شد (۰ توکن)." : "اسکن دانش با موفقیت انجام شد.", "ok");
+      } catch (err) {
+        $("scanner-overlay").classList.remove("active");
+        toast(err.message, "error");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function updateMasteryUI() {
+      if (!currentData) return;
+      const totalItems =
+        (currentData.key_terms || []).length +
+        (currentData.lines || []).length +
+        (currentData.flashcards || []).length;
+      const doneItems = masteredTerms.size + masteredLines.size + masteredCards.size;
+      const pct = totalItems ? Math.round((doneItems / totalItems) * 100) : 0;
+      $("mastery-pct").textContent = `${toFa(pct)}٪`;
+      $("mastery-fill").style.width = `${pct}%`;
+    }
+
+    function toggleMasteredTerm(idx) {
+      if (masteredTerms.has(idx)) masteredTerms.delete(idx);
+      else masteredTerms.add(idx);
+      updateMasteryUI();
+      renderTermsSection();
+    }
+
+    function toggleMasteredLine(id) {
+      if (masteredLines.has(id)) masteredLines.delete(id);
+      else masteredLines.add(id);
+      updateMasteryUI();
+      renderLinesSection();
+    }
+
+    function toggleMasteredCard(e, idx) {
+      e.stopPropagation();
+      if (masteredCards.has(idx)) masteredCards.delete(idx);
+      else masteredCards.add(idx);
+      updateMasteryUI();
+      renderFlashcardsSection();
+    }
+
+    function toggleStarred(id) {
+      if (starredIds.has(id)) starredIds.delete(id);
+      else starredIds.add(id);
+      renderLinesSection();
+    }
+
+    function setLineFilter(filterType, btn) {
+      activeLineFilter = filterType;
+      btn.parentElement.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderLinesSection();
+    }
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt).then(() => toast("گزاره کپی شد.", "ok")).catch(() => {});
+    }
+
+    function renderAllResults() {
+      if (!currentData) return;
+      renderTermsSection();
+      renderLinesSection();
+      renderFlashcardsSection();
+
+      const terms = currentData.key_terms || [];
+      const highlights = currentData.highlights || [];
+      const lines = currentData.lines || [];
+      const cards = currentData.flashcards || [];
+
+      $("stat-terms").textContent = toFa(terms.length);
+      $("stat-lines").textContent = toFa(lines.length);
+      $("stat-traps").textContent = toFa(highlights.filter(h => h.type === "trap").length);
+      $("stat-cards").textContent = toFa(cards.length);
+      updateMasteryUI();
+    }
+
+    function renderTermsSection() {
+      const termsBox = $("terms-stream");
+      termsBox.innerHTML = "";
+      const terms = currentData.key_terms || [];
+      $("badge-terms-count").textContent = `${toFa(terms.length)} واژه`;
+
+      if (!terms.length) {
+        termsBox.innerHTML = `<div style="color: var(--text-muted); font-size: 0.85rem;">واژه تخصصی مجزایی ثبت نشد.</div>`;
+        return;
+      }
+
+      terms.forEach((t, idx) => {
+        const isDone = masteredTerms.has(idx);
+        const item = document.createElement("div");
+        item.className = `term-tile ${isDone ? "mastered" : ""}`;
+        item.innerHTML = `
+          <div>
+            <div class="term-head">
+              <span class="term-name">${SVG.tag}<span>${t.term}</span></span>
+              <button type="button" class="mini-act ${isDone ? 'is-mastered' : ''}" onclick="toggleMasteredTerm(${idx})">
+                ${isDone ? SVG.check : SVG.circle}
+                <span>یاد گرفتم</span>
+              </button>
+            </div>
+            <div style="margin-top:6px;">${t.definition}</div>
+          </div>
+        `;
+        termsBox.appendChild(item);
+      });
+    }
+
+    function renderLinesSection() {
+      if (!currentData) return;
+      const linesBox = $("lines-stream");
+      linesBox.innerHTML = "";
+
+      const lines = currentData.lines || [];
+      const highlights = currentData.highlights || [];
+      const query = $("line-search").value.trim();
+
+      const filtered = lines.filter(l => {
+        const hl = highlights.find(h => Array.isArray(h.line_ids) ? h.line_ids.includes(l.id) : h.line_ids === l.id);
+        if (activeLineFilter === "trap" && !(hl && hl.type === "trap")) return false;
+        if (activeLineFilter === "starred" && !starredIds.has(l.id)) return false;
+        if (activeLineFilter === "other" && !(hl && hl.type !== "trap")) return false;
+        if (query && !l.text.includes(query) && !l.id.toLowerCase().includes(query.toLowerCase())) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        linesBox.innerHTML = `<div style="text-align: center; color: var(--text-muted); padding: 20px; font-size: 0.85rem;">موردی با این فیلتر یافت نشد.</div>`;
+        return;
+      }
+
+      filtered.forEach((l) => {
+        const hl = highlights.find(h => Array.isArray(h.line_ids) ? h.line_ids.includes(l.id) : h.line_ids === l.id);
+        const isMastered = masteredLines.has(l.id);
+        const isStarred = starredIds.has(l.id);
+
+        const card = document.createElement("div");
+        card.className = `stmt-card ${hl ? hl.type : ""} ${isMastered ? "mastered" : ""}`;
+
+        let badgeHtml = "";
+        if (hl) {
+          const badgeIcon = hl.type === "trap" ? SVG.alert : (hl.type === "causality" ? SVG.link : SVG.pin);
+          const badgeLabel = hl.type === "trap" ? "تله کنکوری" : (hl.type === "causality" ? "رابطه علی" : "نکته کلیدی");
+          const badgeClass = hl.type === "trap" ? "b-trap" : (hl.type === "causality" ? "b-causal" : "b-def");
+          badgeHtml = `<span class="stmt-badge ${badgeClass}">${badgeIcon}<span>${badgeLabel}</span></span>`;
+        }
+
+        const safeText = l.text.replace(/'/g, "\\'");
+        card.innerHTML = `
+          <div class="stmt-top">
+            <div class="stmt-left-tags">
+              <span class="stmt-id">${l.id}</span>
+              ${badgeHtml}
+            </div>
+            <div class="stmt-actions">
+              <button type="button" class="mini-act ${isStarred ? 'is-starred' : ''}" onclick="toggleStarred('${l.id}')">
+                ${isStarred ? SVG.starFill : SVG.star}
+                <span>مهم</span>
+              </button>
+              <button type="button" class="mini-act ${isMastered ? 'is-mastered' : ''}" onclick="toggleMasteredLine('${l.id}')">
+                ${isMastered ? SVG.check : SVG.circle}
+                <span>یاد گرفتم</span>
+              </button>
+              <button type="button" class="mini-act" onclick="copyText('${safeText}')">
+                ${SVG.copy}
+                <span>کپی</span>
+              </button>
+            </div>
+          </div>
+          <div>${l.text}</div>
+          ${hl && hl.reason ? `<div class="trap-callout">${SVG.alert}<span>${hl.reason}</span></div>` : ''}
+        `;
+        linesBox.appendChild(card);
+      });
+    }
+
+    function renderFlashcardsSection() {
+      const cardsBox = $("flashcards-stream");
+      cardsBox.innerHTML = "";
+      let cards = currentData.flashcards || [];
+      const lines = currentData.lines || [];
+
+      if (!cards.length && lines.length) {
+        cards = lines.slice(0, 4).map(l => ({
+          front: `مفهوم و نکته کلیدی گزاره ${l.id} چیست؟`,
+          back: l.text,
+          line_ref: l.id
+        }));
+      }
+
+      cards.forEach((c, idx) => {
+        const qText = c.front || c.question || "سوال مفهومی";
+        const aText = c.back || c.answer || "پاسخ ثبت نشده";
+        const ref = c.line_ref || "L1";
+        const isDone = masteredCards.has(idx);
+
+        const card = document.createElement("div");
+        card.className = `flip-card ${allFlipped ? "flipped" : ""} ${isDone ? "mastered" : ""}`;
+        card.onclick = () => card.classList.toggle("flipped");
+
+        const masteredBtn = `
+          <button type="button" class="mini-act ${isDone ? 'is-mastered' : ''}" onclick="toggleMasteredCard(event, ${idx})">
+            ${isDone ? SVG.check : SVG.circle}
+            <span>یاد گرفتم</span>
+          </button>
+        `;
+
+        card.innerHTML = `
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="fc-top">
+                <div class="fc-label">${SVG.help}<span>پرسش مرور فعال</span></div>
+                ${masteredBtn}
+              </div>
+              <div class="fc-body">${qText}</div>
+              <div class="fc-foot">
+                <span>مرجع: ${ref}</span>
+                <span class="fc-hint">${SVG.rotate}<span>کلیک برای پاسخ</span></span>
+              </div>
+            </div>
+            <div class="flip-back">
+              <div class="fc-top">
+                <div class="fc-label">${SVG.bulb}<span>پاسخ تشریحی</span></div>
+                ${masteredBtn}
+              </div>
+              <div class="fc-body">${aText}</div>
+              <div class="fc-foot">
+                <span>مرجع: ${ref}</span>
+                <span class="fc-hint">${SVG.rotate}<span>بازگشت</span></span>
+              </div>
+            </div>
+          </div>
+        `;
+        cardsBox.appendChild(card);
+      });
+    }
+
+    function shuffleFlashcards() {
+      if (!currentData || !currentData.flashcards) return;
+      currentData.flashcards.sort(() => Math.random() - 0.5);
+      masteredCards.clear();
+      updateMasteryUI();
+      renderFlashcardsSection();
+      toast("فلش‌کارت‌ها بر زده شدند.", "ok");
+    }
+
+    function flipAllCards() {
+      allFlipped = !allFlipped;
+      document.querySelectorAll(".flip-card").forEach(c => c.classList.toggle("flipped", allFlipped));
+    }
+
+    function copyAllMarkdown() {
+      if (!currentData) return;
+      let md = `# جزوه لاندا استودیو\n\n## ۱. واژه‌نامه تخصصی\n`;
+      (currentData.key_terms || []).forEach(t => { md += `- **${t.term}:** ${t.definition}\n`; });
+      md += `\n## ۲. گزاره‌های استنادی\n`;
+      (currentData.lines || []).forEach(l => { md += `- **${l.id}:** ${l.text}\n`; });
+      md += `\n## ۳. فلش‌کارت‌ها\n`;
+      (currentData.flashcards || []).forEach((c, i) => { md += `${i + 1}. **${c.front}**\n   - پاسخ: ${c.back}\n`; });
+      navigator.clipboard.writeText(md).then(() => toast("کل جزوه به فرمت Markdown کپی شد.", "ok")).catch(() => {});
+    }
+
+    function saveData() {
+      if (!currentData) return toast("ابتدا یک متن را اسکن کنید.", "error");
+      const blob = new Blob([JSON.stringify(currentData, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `landa_ultra_${Date.now()}.json`;
+      a.click();
+    }
+
+    function exportToPDF() {
+      if (!currentData || !(currentData.lines || []).length) {
+        toast("ابتدا یک متن را اسکن کنید.", "error");
+        return;
+      }
+
+      const lines = currentData.lines || [];
+      const highlights = currentData.highlights || [];
+      const terms = currentData.key_terms || [];
+      const cards = currentData.flashcards || [];
+      const dateStr = new Date().toLocaleDateString("fa-IR");
+
+      const termsHtml = terms.length ? terms.map(t => `
+        <div class="pdf-term"><strong>${t.term}:</strong> ${t.definition}</div>
+      `).join("") : "<p class='muted'>موردی ثبت نشده است.</p>";
+
+      const linesHtml = lines.map(l => {
+        const hl = highlights.find(h => Array.isArray(h.line_ids) ? h.line_ids.includes(l.id) : h.line_ids === l.id);
+        const isTrap = hl && hl.type === "trap";
+        return `
+          <div class="pdf-line ${isTrap ? 'pdf-trap' : ''}">
+            <div class="pdf-line-top">
+              <span class="pdf-id">${l.id}</span>
+              ${hl ? `<span class="pdf-badge ${isTrap ? 'b-trap' : 'b-note'}">${isTrap ? 'تله کنکوری' : 'نکته کلیدی'}</span>` : ''}
+            </div>
+            <div class="pdf-line-text">${l.text}</div>
+            ${hl && hl.reason ? `<div class="pdf-reason"><strong>هشدار طراح:</strong> ${hl.reason}</div>` : ''}
+          </div>
+        `;
+      }).join("");
+
+      const cardsHtml = cards.length ? cards.map((c, idx) => `
+        <div class="pdf-card">
+          <div class="pdf-q"><strong>سوال ${toFa(idx + 1)} (${c.line_ref || 'L1'}):</strong> ${c.front || c.question}</div>
+          <div class="pdf-a"><strong>پاسخ:</strong> ${c.back || c.answer}</div>
+        </div>
+      `).join("") : "<p class='muted'>موردی ثبت نشده است.</p>";
+
+      const printWindow = window.open("", "_blank", "width=920,height=820");
+      if (!printWindow) {
+        toast("لطفاً اجازه باز شدن پنجره (Pop-up) را در مرورگر فعال کنید.", "error");
+        return;
+      }
+
+      printWindow.document.write(`
+        <!DOCTYPE html>
+        <html lang="fa" dir="rtl">
+        <head>
+          <meta charset="UTF-8">
+          <title>جزوه کلکسیونی لاندا - ${dateStr}</title>
+          <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+          <style>
+            @page { size: A4; margin: 15mm; }
+            * { box-sizing: border-box; margin: 0; padding: 0; }
+            body { font-family: 'Vazirmatn', Tahoma, sans-serif; color: #111827; background: #fff; line-height: 1.8; font-size: 10.5pt; padding: 8px; }
+            .doc-header {
+              display: flex; justify-content: space-between; align-items: center;
+              border-bottom: 3px solid #be123c; padding-bottom: 14px; margin-bottom: 22px;
+            }
+            .doc-title { font-size: 16pt; font-weight: 900; color: #111827; }
+            .doc-sub { font-size: 9pt; color: #4b5563; margin-top: 2px; }
+            .doc-meta { text-align: left; font-size: 8.5pt; color: #6b7280; line-height: 1.6; }
+            .sec-title {
+              font-size: 11.5pt; font-weight: 900; color: #881337;
+              background: linear-gradient(90deg, #fff, #fff1f2);
+              padding: 7px 14px; border-right: 4px solid #be123c; border-radius: 5px;
+              margin: 22px 0 12px; page-break-after: avoid;
+            }
+            .terms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+            .pdf-term { border: 1px solid #e5e7eb; border-right: 3px solid #b45309; padding: 8px 12px; border-radius: 6px; font-size: 9.5pt; page-break-inside: avoid; }
+            .pdf-line { border: 1px solid #d1d5db; border-right: 4px solid #1f2937; border-radius: 7px; padding: 10px 14px; margin-bottom: 10px; page-break-inside: avoid; }
+            .pdf-line.pdf-trap { border-right-color: #be123c; background: #fff1f2; }
+            .pdf-line-top { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 8.5pt; }
+            .pdf-id { font-weight: 900; color: #111827; }
+            .pdf-badge { padding: 1px 8px; border-radius: 4px; font-weight: 800; }
+            .b-trap { background: #ffe4e6; color: #9f1239; }
+            .b-note { background: #fef3c7; color: #92400e; }
+            .pdf-line-text { font-weight: 600; }
+            .pdf-reason { margin-top: 6px; font-size: 9pt; color: #881337; background: #ffe4e6; padding: 5px 10px; border-radius: 5px; }
+            .pdf-card { border: 1px solid #d1d5db; border-radius: 7px; padding: 10px 14px; margin-bottom: 9px; background: #f9fafb; page-break-inside: avoid; }
+            .pdf-q { font-size: 9.8pt; color: #111827; margin-bottom: 4px; }
+            .pdf-a { font-size: 9.5pt; color: #065f46; border-top: 1px dashed #d1d5db; padding-top: 5px; }
+            @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+          </style>
+        </head>
+        <body>
+          <div class="doc-header">
+            <div>
+              <div class="doc-title">جزوه کلکسیونی و تله‌های کنکوری لاندا (Landa Ultra)</div>
+              <div class="doc-sub">واژه‌نامه تخصصی • گزاره‌های استنادی • فلش‌کارت‌های مرور فعال</div>
+            </div>
+            <div class="doc-meta">
+              <div>تاریخ صدور: ${dateStr}</div>
+              <div>گزاره‌ها: ${toFa(lines.length)} | تله‌های قیدی: ${toFa(highlights.filter(h => h.type === 'trap').length)}</div>
+            </div>
+          </div>
+
+          <div class="sec-title">۱. واژه‌نامه تخصصی (Key Terms)</div>
+          <div class="terms-grid">${termsHtml}</div>
+
+          <div class="sec-title">۲. گزاره‌های استنادی و تله‌های کنکوری (L-Tags)</div>
+          ${linesHtml}
+
+          <div class="sec-title">۳. فلش‌کارت‌های مرور فعال (Active Recall)</div>
+          ${cardsHtml}
+
+          <script>
+            window.onload = function() { setTimeout(function() { window.print(); }, 600); };
+          <\/script>
+        </body>
+        </html>
+      `);
+      printWindow.document.close();
+    }
+  </script>
+</body>
+</html>

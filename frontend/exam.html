@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لاندا اولترا | شبیه‌ساز آزمون کنکوری و تحلیل عملکرد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+      --font-scale: 1;
+
+      /* پالت لوکس: ابسیدین + یاقوت سرخ + شامپاینی پلاتینیوم */
+      --crimson: #ff1e42;
+      --crimson-deep: #be123c;
+      --crimson-bg: rgba(255, 30, 66, 0.11);
+
+      --champagne: #e5c185;
+      --champagne-light: #f6dcb0;
+      --champagne-bg: rgba(229, 193, 133, 0.11);
+
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --violet: #a855f7;
+      --violet-bg: rgba(168, 85, 247, 0.13);
+      --sky: #38bdf8;
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.13);
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #050507;
+      --bg-mesh:
+        radial-gradient(ellipse 75% 45% at 15% -5%, rgba(255, 30, 66, 0.085), transparent 60%),
+        radial-gradient(ellipse 65% 45% at 85% 108%, rgba(229, 193, 133, 0.075), transparent 60%),
+        radial-gradient(circle at 50% 50%, #0b0b10 0%, #050507 100%);
+      --card-bg: rgba(14, 14, 20, 0.82);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+      --surface: rgba(23, 23, 33, 0.85);
+      --surface-hover: rgba(34, 34, 48, 0.95);
+      --border: rgba(255, 255, 255, 0.1);
+      --text-main: #f8fafc;
+      --text-muted: #9ca3af;
+      --shadow: 0 30px 75px -18px rgba(0, 0, 0, 0.88);
+      --overlay: rgba(5, 5, 8, 0.84);
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f6f3ee;
+      --bg-mesh:
+        radial-gradient(ellipse 70% 45% at 15% -5%, rgba(225, 29, 72, 0.06), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 85% 108%, rgba(180, 130, 60, 0.07), transparent 60%),
+        linear-gradient(180deg, #faf8f4 0%, #efeae0 100%);
+      --card-bg: rgba(255, 254, 251, 0.92);
+      --card-border: rgba(160, 145, 120, 0.3);
+      --card-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+      --surface: rgba(242, 237, 228, 0.88);
+      --surface-hover: rgba(233, 226, 214, 0.96);
+      --border: rgba(160, 145, 120, 0.32);
+      --text-main: #181615;
+      --text-muted: #686058;
+      --shadow: 0 22px 55px -14px rgba(45, 38, 28, 0.12);
+      --overlay: rgba(24, 22, 21, 0.65);
+      --champagne: #9a6b24;
+      --champagne-light: #b47d2a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-mesh);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+      transition: background 0.4s var(--ease-lux), color 0.3s var(--ease-lux);
+    }
+
+    .ico {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+    }
+    .ico-sm { width: 15px; height: 15px; }
+    .ico-lg { width: 20px; height: 20px; }
+    .ico-sun { color: #fbbf24; filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.45)); }
+    .ico-moon { color: #6366f1; filter: drop-shadow(0 0 5px rgba(99, 102, 241, 0.35)); }
+
+    .cursor-aura {
+      position: fixed;
+      width: 540px;
+      height: 540px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(255, 30, 66, 0.055), rgba(229, 193, 133, 0.035) 45%, transparent 70%);
+      transform: translate(-50%, -50%);
+      z-index: 0;
+    }
+    :root[data-theme="light"] .cursor-aura { opacity: 0.35; }
+
+    button, select { font-family: inherit; }
+    button { cursor: pointer; border: none; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 99px; }
+
+    /* هدر کاملاً یکسان با index.html */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 14px 32px;
+      background: var(--card-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid var(--card-border);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-emblem {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #1b1b24, #09090d);
+      border: 1px solid rgba(255, 30, 66, 0.48);
+      color: var(--champagne-light);
+      box-shadow: 0 0 28px rgba(255, 30, 66, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      position: relative;
+    }
+    .brand-emblem::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255, 30, 66, 0.4), transparent 50%, rgba(229, 193, 133, 0.4));
+      z-index: -1;
+    }
+    .brand-title {
+      font-weight: 900;
+      font-size: 1.18rem;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .lux-tag {
+      font-size: 0.62rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: var(--crimson-bg);
+      color: #ff6b81;
+      border: 1px solid rgba(255, 30, 66, 0.35);
+      letter-spacing: 0.8px;
+    }
+    .brand-sub { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--card-highlight);
+      transition: all 0.25s var(--ease-lux);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-hover);
+      border-color: rgba(229, 193, 133, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .font-ctrl {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .font-ctrl button {
+      padding: 7px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: transparent;
+      transition: 0.2s;
+    }
+    .font-ctrl button:hover { color: var(--champagne-light); background: var(--surface-hover); }
+
+    .timer-pill {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: var(--champagne-light);
+      background: var(--champagne-bg);
+      border: 1px solid rgba(229, 193, 133, 0.45);
+      border-radius: 99px;
+      direction: ltr;
+    }
+    .timer-pill.danger {
+      color: #ff6b81;
+      background: var(--crimson-bg);
+      border-color: var(--crimson);
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse { 50% { opacity: 0.65; } }
+
+    /* کانتینر مرکزی */
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 28px auto;
+      padding: 0 22px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .panel {
+      background: var(--card-bg);
+      backdrop-filter: blur(24px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow), var(--card-highlight);
+      position: relative;
+    }
+    .panel::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 18%; right: 18%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--crimson), var(--champagne), transparent);
+    }
+
+    .panel-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .title-left { display: inline-flex; align-items: center; gap: 10px; }
+    .mod-icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--crimson-bg);
+      color: #ff6b81;
+      border: 1px solid rgba(255, 30, 66, 0.38);
+      display: grid;
+      place-items: center;
+    }
+
+    /* باکس راهنمای آموزشی رسمی */
+    .edu-guide-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      border-radius: var(--radius-md);
+      background: var(--champagne-bg);
+      border: 1px solid rgba(229, 193, 133, 0.32);
+      border-right: 4px solid var(--champagne);
+      font-size: calc(0.84rem * var(--font-scale));
+      line-height: 1.85;
+      color: var(--text-main);
+    }
+    .edu-guide-box .ico { color: var(--champagne-light); margin-top: 4px; }
+    .edu-guide-box strong { color: var(--champagne-light); }
+
+    /* سوییچ حالت آزمایشی / واقعی */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface);
+      padding: 3px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+    .mode-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      border-radius: 99px;
+      background: transparent;
+      color: var(--text-muted);
+      transition: all 0.25s;
+    }
+    .mode-opt.active.demo {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+    }
+    .mode-opt.active.live {
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      color: #fff;
+    }
+
+    /* تنظیمات آزمون */
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .toggle-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      text-align: center;
+      transition: all 0.2s var(--ease-lux);
+    }
+    .toggle-btn.active {
+      border-color: var(--champagne);
+      background: var(--champagne-bg);
+      color: var(--champagne-light);
+    }
+    .toggle-btn.mode-exam.active {
+      border-color: var(--crimson);
+      background: var(--crimson-bg);
+      color: #ff6b81;
+    }
+    .toggle-btn.neg-on.active {
+      border-color: var(--crimson);
+      background: var(--crimson-bg);
+      color: #ff6b81;
+    }
+
+    select {
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      outline: none;
+    }
+    select:focus { border-color: var(--crimson); }
+
+    .btn-ignite {
+      width: 100%;
+      padding: 15px 24px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(135deg, #ff1e42 0%, #be123c 100%);
+      border: 1px solid rgba(255, 130, 150, 0.35);
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 30px rgba(255, 30, 66, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.25s var(--ease-lux);
+    }
+    .btn-ignite:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(255, 30, 66, 0.52);
+    }
+    .btn-ignite:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* کارنامه نهایی و گیج */
+    .score-card {
+      display: none;
+      background: var(--card-bg);
+      backdrop-filter: blur(24px);
+      border: 1.5px solid rgba(229, 193, 133, 0.45);
+      border-radius: var(--radius-lg);
+      padding: 30px 26px;
+      text-align: center;
+      box-shadow: var(--shadow), var(--card-highlight);
+    }
+    .score-card.show { display: block; animation: fadeIn 0.35s var(--ease-lux); }
+
+    .gauge-container {
+      position: relative;
+      width: 320px;
+      height: 185px;
+      margin: 8px auto 0;
+    }
+    .gauge-svg { width: 100%; height: 100%; overflow: visible; }
+    .gauge-needle {
+      transform-origin: 160px 155px;
+      transform: rotate(-90deg);
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gauge-label { font-size: 9.5px; font-weight: 800; fill: var(--text-muted); }
+
+    .cluster-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .taraz-row {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 12px 0 18px;
+    }
+
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px 24px;
+      border-radius: var(--radius-md);
+      min-width: 195px;
+    }
+    .metric-box.highlight { border-color: rgba(229, 193, 133, 0.55); }
+    .metric-title { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); }
+    .metric-val { font-size: 1.75rem; font-weight: 900; color: var(--text-main); direction: ltr; margin: 2px 0; }
+    .metric-sub { font-size: 0.73rem; font-weight: 700; }
+
+    /* بنر انتقال به کلینیک جبرانی */
+    .remedial-banner {
+      display: none;
+      margin-top: 22px;
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      background: var(--crimson-bg);
+      border: 1.5px solid rgba(255, 30, 66, 0.5);
+      text-align: right;
+    }
+    .remedial-banner.show { display: block; animation: fadeIn 0.3s var(--ease-lux); }
+    .remedial-banner.mastered {
+      background: var(--emerald-bg);
+      border-color: var(--emerald);
+    }
+    .remedial-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .remedial-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #ff6b81;
+    }
+    :root[data-theme="light"] .remedial-title { color: var(--crimson-deep); }
+    .remedial-banner.mastered .remedial-title { color: var(--emerald); }
+
+    .red-lines-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 18px;
+    }
+    .red-line-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      border-radius: 8px;
+      background: var(--card-bg);
+      color: #ff8598;
+      border: 1px solid rgba(255, 30, 66, 0.4);
+    }
+    :root[data-theme="light"] .red-line-chip { color: var(--crimson-deep); }
+
+    /* کلاسترهای ۴گانه */
+    .clusters-section {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: right;
+    }
+    .clusters-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--champagne-light);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .clusters-hint { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); }
+    .clusters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 13px;
+    }
+    .cluster-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--champagne);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-lux), background 0.2s;
+    }
+    .cluster-card:hover { transform: translateY(-3px); background: var(--surface-hover); }
+    .cluster-card.c-mastery { border-right-color: var(--emerald); }
+    .cluster-card.c-illusion { border-right-color: var(--crimson); }
+    .cluster-card.c-lucky { border-right-color: var(--amber); }
+    .cluster-card.c-risk { border-right-color: var(--text-muted); }
+
+    .c-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 0.83rem; }
+    .c-count { font-size: 1.15rem; font-weight: 900; }
+    .c-desc { font-size: 0.74rem; color: var(--text-muted); line-height: 1.6; }
+    .c-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .c-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+    .c-footer-hint {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--champagne-light);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* پاپ‌آپ جزئیات کلاستر */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: var(--overlay);
+      backdrop-filter: blur(6px);
+    }
+    .modal-backdrop.show { display: flex; animation: fadeIn 0.2s var(--ease-lux); }
+    .modal-dialog {
+      width: 100%;
+      max-width: 740px;
+      max-height: 86vh;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 16px 22px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .modal-title { font-size: 1rem; font-weight: 900; }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--card-bg);
+      color: var(--text-main);
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+    }
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .detail-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .detail-q-head { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 800; color: var(--champagne-light); }
+    .detail-q-text { font-size: 0.92rem; font-weight: 700; line-height: 1.75; }
+    .detail-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.81rem; }
+    .choice-pill { padding: 8px 12px; border-radius: 8px; background: var(--card-bg); border: 1px solid var(--border); }
+    .choice-pill.user-wrong { border-color: var(--crimson); background: var(--crimson-bg); color: #ff8598; }
+    .choice-pill.right-ans { border-color: var(--emerald); background: var(--emerald-bg); color: var(--emerald); }
+    .detail-trap-box { padding: 10px 14px; border-radius: 8px; background: var(--crimson-bg); border-right: 3px solid var(--crimson); font-size: 0.82rem; }
+    .detail-source-box { padding: 8px 12px; border-radius: 8px; background: var(--card-bg); font-size: 0.79rem; color: var(--champagne-light); border: 1px dashed var(--border); }
+
+    /* کارت سوالات */
+    .question-list { display: flex; flex-direction: column; gap: 18px; }
+    .q-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow), var(--card-highlight);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--champagne-light);
+    }
+
+    .q-text {
+      font-size: calc(0.96rem * var(--font-scale));
+      font-weight: 700;
+      margin-bottom: 18px;
+      line-height: 1.9;
+    }
+
+    .options-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 13px 16px;
+      font-size: calc(0.89rem * var(--font-scale));
+      font-weight: 600;
+      text-align: right;
+      color: var(--text-main);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      transition: all 0.2s var(--ease-lux);
+    }
+    .opt-btn:hover:not(:disabled) { background: var(--surface-hover); border-color: var(--champagne); transform: translateX(-3px); }
+    .opt-btn.selected { border-color: var(--champagne); background: var(--champagne-bg); }
+    .opt-btn.correct { border-color: var(--emerald); background: var(--emerald-bg); color: var(--emerald); }
+    .opt-btn.wrong { border-color: var(--crimson); background: var(--crimson-bg); color: #ff6b81; }
+
+    .opt-num {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .clear-choice-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px dashed var(--border);
+      border-radius: 7px;
+      margin-bottom: 12px;
+      transition: 0.2s;
+    }
+    .clear-choice-btn:hover { color: var(--crimson); border-color: var(--crimson); }
+
+    .confidence-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+    .conf-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .conf-btns { display: flex; gap: 8px; }
+    .conf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      transition: all 0.15s;
+    }
+    .conf-btn.sure.active { background: var(--emerald-bg); color: var(--emerald); border-color: var(--emerald); }
+    .conf-btn.unsure.active { background: var(--amber-bg); color: var(--amber); border-color: var(--amber); }
+
+    .analysis-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border-right: 4px solid var(--crimson);
+      font-size: 0.85rem;
+      line-height: 1.85;
+    }
+    .analysis-box.show { display: block; animation: fadeIn 0.25s var(--ease-lux); }
+    .source-quote {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: var(--card-bg);
+      border-radius: 8px;
+      font-size: 0.81rem;
+      color: var(--champagne-light);
+      border: 1px solid var(--border);
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .loader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: var(--overlay);
+      backdrop-filter: blur(5px);
+    }
+    .loader-overlay.show { display: flex; }
+    .loader-box {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 30, 66, 0.5);
+      padding: 28px 36px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--border);
+      border-top-color: var(--crimson);
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast-host { position: fixed; top: 22px; left: 50%; transform: translateX(-50%); z-index: 160; }
+    .toast {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #fff;
+      background: #121218;
+      border: 1px solid rgba(229, 193, 133, 0.5);
+      border-radius: 99px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+    }
+    .toast.error { border-color: var(--crimson); background: #3b0812; }
+    .toast.ok { border-color: var(--emerald); background: #063d2d; }
+
+    @media (max-width: 640px) { .detail-choices { grid-template-columns: 1fr; } }
+  </style>
+</head>
+
+<body>
+  <div class="cursor-aura" id="cursor-aura"></div>
+
+  <!-- هدر کاملاً یکسان با index.html -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-emblem">
+        <svg class="ico ico-lg" viewBox="0 0 24 24">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" fill="currentColor" fill-opacity="0.22"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">
+          <span>لاندا</span>
+          <span class="lux-tag">ULTRA STUDIO</span>
+        </div>
+        <div class="brand-sub">شبیه‌ساز آزمون کنکوری، سنجش تراز و کلینیک رفع خطا</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="timer-pill" id="timer-display">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span id="timer-text">00:00</span>
+      </div>
+      <div class="font-ctrl" title="تنظیم اندازه فونت">
+        <button type="button" onclick="adjustFont(-0.08)">A-</button>
+        <button type="button" onclick="adjustFont(0.08)">A+</button>
+      </div>
+      <button class="btn-ghost" id="header-remedial-btn" style="display: none; border-color: var(--crimson); color: #ff6b81;" onclick="window.location.href='remedial.html'">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" fill="currentColor" fill-opacity="0.2"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>کلینیک جبرانی</span>
+      </button>
+      <button class="btn-ghost" onclick="window.location.href='index.html'">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span>بازگشت به پایگاه دانش</span>
+      </button>
+      <button class="btn-ghost" id="btn-theme-toggle" onclick="toggleTheme()"></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- پنل ۱: تنظیمات آزمون کنکوری -->
+    <section class="panel" id="setup-panel">
+      <div class="panel-title">
+        <div class="title-left">
+          <span class="mod-icon-box">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity="0.2"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </span>
+          <span>پیکربندی دفترچه آزمون استاندارد</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div class="mode-switch">
+            <button type="button" class="mode-opt active demo" id="mode-demo" onclick="setEngineMode('demo')">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 18A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-3L14 9.5V3" fill="currentColor" fill-opacity="0.2"/></svg>
+              <span>آزمایشی (۰ توکن)</span>
+            </button>
+            <button type="button" class="mode-opt live" id="mode-live" onclick="setEngineMode('live')">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.16"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+              <span>سرور واقعی (API)</span>
+            </button>
+          </div>
+          <span id="source-count-badge" style="font-size: 0.76rem; font-weight: 800; color: var(--champagne-light);">در حال بررسی منابع...</span>
+        </div>
+      </div>
+
+      <!-- باکس راهنمای آموزشی رسمی و دقیق -->
+      <div class="edu-guide-box">
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.18"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <div>
+          <strong>راهنمای آموزشی ارزیابی هوشمند:</strong> در این شبیه‌ساز، علاوه بر انتخاب گزینه، ثبت صادقانه <strong>سطح اطمینان (مطمئن / دارای تردید)</strong> نقش کلیدی دارد. پاسخ‌های غلطی که با اطمینان کامل انتخاب شوند، در <strong>خوشه تله و توهم</strong> ثبت شده و به عنوان <strong>خط قرمز</strong> برای بازآموزی به کلینیک جبرانی ارجاع داده می‌شوند. همچنین در صورت فعال بودن نمره منفی، هر سه پاسخ نادرست معادل یک پاسخ صحیح از درصد کل کسر خواهد کرد.
+        </div>
+      </div>
+
+      <div class="setup-grid">
+        <div class="form-group">
+          <label class="form-label">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>۱. شیوه برگزاری آزمون</span>
+          </label>
+          <div class="toggle-group">
+            <button type="button" class="toggle-btn active" onclick="selectMode('training', this)">آموزشی (تحلیل آنی)</button>
+            <button type="button" class="toggle-btn mode-exam" onclick="selectMode('exam', this)">آزمونی (زمان‌دار)</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <span>۲. اعمال نمره منفی کنکور</span>
+          </label>
+          <div class="toggle-group">
+            <button type="button" class="toggle-btn neg-on active" onclick="selectNegative(true, this)">فعال (ضریب ۳ به ۱)</button>
+            <button type="button" class="toggle-btn" onclick="selectNegative(false, this)">غیرفعال (درصد خام)</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="q-count">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/></svg>
+            <span>۳. تعداد پرسش‌های دفترچه</span>
+          </label>
+          <select id="q-count">
+            <option value="3">۳ پرسش استاندارد (زمان: ۲:۱۵)</option>
+            <option value="5" selected>۵ پرسش استاندارد (زمان: ۳:۴۵)</option>
+            <option value="8">۸ پرسش استاندارد (زمان: ۶:۰۰)</option>
+            <option value="10">۱۰ پرسش استاندارد (زمان: ۷:۳۰)</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn-ignite" id="btn-generate" onclick="generateExam()">
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="currentColor" fill-opacity="0.25"/></svg>
+        <span>تولید دفترچه پرسش‌ها و آغاز آزمون</span>
+      </button>
+    </section>
+
+    <!-- پنل ۲: کارنامه تحلیلی، گیج عقربه‌ای و بنر کلینیک جبرانی -->
+    <section class="score-card" id="score-panel">
+      <h2 style="font-size: 1.22rem; font-weight: 900; margin-bottom: 6px;">کارنامه تحلیلی آزمون و پایش خطوط قرمز</h2>
+      
+      <div class="gauge-container">
+        <svg class="gauge-svg" viewBox="0 0 320 180">
+          <path d="M 40 155 A 120 120 0 0 1 151 35" fill="none" stroke="#ff1e42" stroke-width="22" stroke-linecap="round"/>
+          <path d="M 151 35 A 120 120 0 0 1 217 49" fill="none" stroke="#f59e0b" stroke-width="22"/>
+          <path d="M 217 49 A 120 120 0 0 1 267 101" fill="none" stroke="#38bdf8" stroke-width="22"/>
+          <path d="M 267 101 A 120 120 0 0 1 280 155" fill="none" stroke="#10b981" stroke-width="22" stroke-linecap="round"/>
+
+          <line x1="75" y1="70" x2="87" y2="82" stroke="var(--text-main)" stroke-width="2.5"/>
+          <text x="52" y="65" class="gauge-label">0%</text>
+          <text x="15" y="170" class="gauge-label">-33.3%</text>
+          <text x="142" y="22" class="gauge-label">30%</text>
+          <text x="218" y="38" class="gauge-label">55%</text>
+          <text x="275" y="95" class="gauge-label">80%</text>
+          <text x="275" y="170" class="gauge-label">100%</text>
+          
+          <g class="gauge-needle" id="gauge-needle">
+            <polygon points="155,155 165,155 160,44" fill="var(--text-main)"/>
+            <circle cx="160" cy="155" r="11" fill="var(--crimson)"/>
+            <circle cx="160" cy="155" r="4.5" fill="#fff"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="cluster-badge" id="res-cluster-badge">در حال دسته‌بندی سطح علمی...</div>
+
+      <div class="taraz-row">
+        <div class="metric-box highlight">
+          <div class="metric-title">تراز استاندارد تخمینی</div>
+          <div class="metric-val" id="res-taraz">۰</div>
+          <div class="metric-sub" style="color: var(--champagne-light);" id="res-taraz-rank">جایگاه علمی در خوشه</div>
+        </div>
+
+        <div class="metric-box">
+          <div class="metric-title">درصد خالص آزمون</div>
+          <div class="metric-val" id="res-percent">0%</div>
+          <div class="metric-sub" id="res-penalty-info" style="color: #ff6b81;">تاثیر نمره منفی: ۰٪</div>
+        </div>
+
+        <div class="metric-box">
+          <div class="metric-title">تفکیک وضعیت پاسخ‌گویی</div>
+          <div class="metric-val" style="font-size: 1.15rem; padding-top: 8px;" id="res-breakdown">۰ درست / ۰ غلط / ۰ نزده</div>
+          <div class="metric-sub" style="color: var(--text-muted);" id="res-raw-compare">درصد خام بدون منفی: ۰٪</div>
+        </div>
+      </div>
+
+      <!-- بنر انتقال به صفحه کلینیک آزمون جبرانی -->
+      <div class="remedial-banner" id="remedial-panel">
+        <div class="remedial-header">
+          <span class="remedial-title" id="remedial-banner-title">خطوط قرمز شناسایی‌شده (نیازمند بازآموزی هدفمند)</span>
+          <span style="font-size: 0.76rem; font-weight: 800; color: var(--champagne-light);">مرحله تکمیلی: کلینیک جبرانی</span>
+        </div>
+        <p style="font-size: 0.84rem; color: var(--text-main); line-height: 1.85;" id="remedial-banner-desc">
+          گزاره‌های زیر در این آزمون با خطا یا تردید همراه بوده‌اند. با ورود به کلینیک جبرانی، پرسش‌های جدیدی با تغییر زاویه دید صرفاً از همین گزاره‌ها طراحی می‌شود تا تسلط قطعی شما تثبیت گردد.
+        </p>
+        <div class="red-lines-chips" id="red-lines-list"></div>
+        <button type="button" class="btn-ignite" id="btn-start-remedial">
+          <span>ورود به صفحه کلینیک آزمون جبرانی</span>
+        </button>
+      </div>
+
+      <!-- کلاسترهای ۴گانه تحلیل عملکرد -->
+      <div class="clusters-section">
+        <div class="clusters-title">
+          <span>خوشه‌بندی رفتار آزمون‌دهی (کلاسترهای ۴گانه):</span>
+          <span class="clusters-hint">برای مشاهده کالبدشکافی دقیق پرسش‌ها و علت دام طراح، روی هر کلاستر کلیک کنید.</span>
+        </div>
+        <div class="clusters-grid">
+          <div class="cluster-card c-mastery" onclick="openClusterModal('mastery')">
+            <div class="c-head"><span style="color: var(--emerald);">۱. تسلط قطعی</span><span class="c-count" id="c-mastery-num">۰</span></div>
+            <div class="c-desc">پرسش‌هایی که با اطمینان کامل و به درستی پاسخ داده شدند.</div>
+            <div class="c-tags" id="c-mastery-tags"></div>
+            <div class="c-footer-hint">مشاهده جزئیات ←</div>
+          </div>
+
+          <div class="cluster-card c-illusion" onclick="openClusterModal('illusion')">
+            <div class="c-head"><span style="color: #ff6b81;">۲. تله و توهم دانایی</span><span class="c-count" id="c-illusion-num">۰</span></div>
+            <div class="c-desc">پاسخ‌های نادرستی که با اطمینان کامل انتخاب شدند (اولویت اول بازبینی).</div>
+            <div class="c-tags" id="c-illusion-tags"></div>
+            <div class="c-footer-hint">مشاهده جزئیات ←</div>
+          </div>
+
+          <div class="cluster-card c-lucky" onclick="openClusterModal('lucky')">
+            <div class="c-head"><span style="color: var(--amber);">۳. تردید موفق</span><span class="c-count" id="c-lucky-num">۰</span></div>
+            <div class="c-desc">پاسخ‌های صحیحی که همراه با شک ثبت شدند و نیازمند تثبیت هستند.</div>
+            <div class="c-tags" id="c-lucky-tags"></div>
+            <div class="c-footer-hint">مشاهده جزئیات ←</div>
+          </div>
+
+          <div class="cluster-card c-risk" onclick="openClusterModal('risk')">
+            <div class="c-head"><span style="color: var(--text-muted);">۴. مدیریت ریسک</span><span class="c-count" id="c-risk-num">۰</span></div>
+            <div class="c-desc">پرسش‌های بدون پاسخ (نزده) یا پاسخ‌های نادرست همراه با تردید.</div>
+            <div class="c-tags" id="c-risk-tags"></div>
+            <div class="c-footer-hint">مشاهده جزئیات ←</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-ghost" onclick="resetExam()" style="margin-top: 22px;">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        <span>پاکسازی نتایج و طراحی آزمون جدید</span>
+      </button>
+    </section>
+
+    <!-- پنل ۳: لیست سوالات -->
+    <section class="question-list" id="questions-container"></section>
+
+    <button class="btn-ignite" id="btn-submit-exam" onclick="submitExam()" style="display: none; background: linear-gradient(135deg, #10b981, #059669); border-color: rgba(16, 185, 129, 0.4);">
+      <svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.2"/><polyline points="9 12 11.2 14.2 15.5 9.8"/></svg>
+      <span>ثبت نهایی پاسخ‌برگ و محاسبه تراز و خطوط قرمز</span>
+    </button>
+  </main>
+
+  <!-- پنجره پاپ‌آپ نمایش جزئیات کلاستر -->
+  <div class="modal-backdrop" id="cluster-modal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title" id="modal-title">جزئیات کلاستر</div>
+        <button type="button" class="modal-close" onclick="closeClusterModal()" title="بستن">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- لودر -->
+  <div class="loader-overlay" id="loader">
+    <div class="loader-box">
+      <div class="spinner"></div>
+      <div style="font-weight: 800; font-size: 0.92rem;">در حال طراحی پرسش‌های استاندارد و استنادی...</div>
+    </div>
+  </div>
+
+  <div class="toast-host" id="toast-host"></div>
+
+  <script>
+    const API_BASE = "/api/v1";
+    let engineMode = "demo";
+    let studyData = null;
+    let selectedMode = "training";
+    let hasNegativeMarking = true;
+    let examQuestions = [];
+    let userAnswers = {};
+    let isSubmitted = false;
+    let timerInterval = null;
+    let remainingSeconds = 0;
+    let fontScale = 1;
+
+    let redLineIds = new Set();
+    let failedTrapsHistory = [];
+    let baseExamStats = { total: 0, correct: 0, wrong: 0, blank: 0 };
+
+    const SVG = {
+      sun: `<svg class="ico ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor" fill-opacity="0.35"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>`,
+      moon: `<svg class="ico ico-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor" fill-opacity="0.28"/><path d="M19 3v3M17.5 4.5h3" stroke-width="1.6"/></svg>`,
+      check: `<svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.2"/><polyline points="9 12 11.2 14.2 15.5 9.8"/></svg>`,
+      help: `<svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.18"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+      alert: `<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" fill="currentColor" fill-opacity="0.2"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+      x: `<svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+      target: `<svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>`
+    };
+
+    // بانک ۱۰ پرسش استاندارد برای حالت آزمایشی
+    const DEMO_QUESTION_BANK = [
+      {
+        id: "DQ1",
+        question: "کدام گزینه درباره نحوه اتصال جفت‌بازهای آلی در ساختار مارپیچ دوگانه DNA کاملاً صحیح است؟",
+        options: [
+          "باز پورینی آدنین منحصراً با دو پیوند هیدروژنی در برابر باز پیریمیدینی تیمین قرار می‌گیرد.",
+          "آدنین همواره با سه پیوند هیدروژنی در برابر تیمین قرار می‌گیرد.",
+          "گوانین توسط دو پیوند کووالانسی فسفودی‌استر به سیتوزین متصل می‌شود.",
+          "پیوندهای هیدروژنی میان گروه فسفات و قند پنج‌کربنه دو رشته را به هم متصل می‌کنند."
+        ],
+        correct_index: 0,
+        source_line: "L6",
+        explanation: "طبق گزاره مرجع، آدنین (باز پورینی) منحصراً با دو پیوند هیدروژنی در برابر تیمین و گوانین با سه پیوند هیدروژنی در برابر سیتوزین قرار می‌گیرد."
+      },
+      {
+        id: "DQ2",
+        question: "استحکام ستون فقرات قند-فسفات در هر رشته پلی‌نوکلئوتیدی مولکول DNA حاصل کدام پیوند است؟",
+        options: [
+          "پیوند کووالانسی فسفودی‌استر میان کربن ۳ پریم و ۵ پریم قندهای مجاور",
+          "پیوندهای هیدروژنی اختصاصی میان بازهای پورینی و پیریمیدینی",
+          "پیوند یونی میان پروتئین‌های هیستون و گروه فسفات",
+          "پیوند پپتیدی میان قند دئوکسی‌ریبوز و باز آلی نیتروژن‌دار"
+        ],
+        correct_index: 0,
+        source_line: "L5",
+        explanation: "ستون فقرات هر رشته توسط پیوندهای کووالانسی فسفودی‌استر میان کربن ۳ پریم و ۵ پریم قندهای مجاور ساخته می‌شود."
+      },
+      {
+        id: "DQ3",
+        question: "تشکیل واحدهای نوکلئوزومی و ساختار کروماتین در یاخته‌های یوکاریوتی چگونه صورت می‌گیرد؟",
+        options: [
+          "با پیچیدن ماکرومولکول طویل دنا به دور اکتامرهای پروتئین‌های بازی هیستون",
+          "با پیچیدن پروتئین‌های هیستونی به دور رشته‌های تک‌رشته‌ای RNA",
+          "با اتصال مستقیم بازهای آلی به غشای هسته بدون حضور پروتئین",
+          "با تجزیه پیوندهای فسفودی‌استر در هنگام تقسیم میتوز"
+        ],
+        correct_index: 0,
+        source_line: "L7",
+        explanation: "در یاخته‌های یوکاریوتی، دنا به دور اکتامرهای پروتئین‌های بازی هیستون می‌پیچد و واحدهای نوکلئوزومی را تشکیل می‌دهد."
+      },
+      {
+        id: "DQ4",
+        question: "منظور از «آنتی‌پارالل» یا ناهمسو بودن دو رشته در مولکول دئوکسی‌ریبونوکلئیک اسید چیست؟",
+        options: [
+          "قرار گرفتن دو رشته پلی‌نوکلئوتیدی در خلاف جهت یکدیگر (سر ۵ پریم به ۳ پریم در برابر ۳ پریم به ۵ پریم)",
+          "تفاوت تعداد نوکلئوتیدهای دو رشته مکمل در طول مولکول دنا",
+          "وجود قند ریبوز در یک رشته و قند دئوکسی‌ریبوز در رشته مقابل",
+          "عدم وجود پیوند هیدروژنی در انتهای دو رشته پلی‌نوکلئوتیدی"
+        ],
+        correct_index: 0,
+        source_line: "L1",
+        explanation: "آنتی‌پارالل بودن به معنای جهت‌گیری معکوس دو رشته پلی‌نوکلئوتیدی نسبت به یکدیگر است."
+      },
+      {
+        id: "DQ5",
+        question: "کدام یک از موارد زیر جزء اجزای سازنده یک واحد نوکلئوتیدی در مولکول DNA محسوب می‌شود؟",
+        options: [
+          "یک گروه فسفات، یک قند پنتوز دئوکسی‌ریبوز و یک باز آلی نیتروژن‌دار",
+          "دو گروه فسفات، یک قند هگزوز و دو باز آلی پورینی",
+          "یک اسید آمینه، یک قند ریبوز و باز آلی یوراسیل",
+          "پروتئین هیستون، گروه فسفات و قند دئوکسی‌ریبوز"
+        ],
+        correct_index: 0,
+        source_line: "L3",
+        explanation: "هر نوکلئوتید دنا از سه بخش گروه فسفات، قند پنتوز دئوکسی‌ریبوز و یکی از بازهای آلی نیتروژن‌دار ساخته شده است."
+      },
+      {
+        id: "DQ6",
+        question: "دسته‌بندی صحیح بازهای آلی نیتروژن‌دار موجود در ساختار DNA کدام است؟",
+        options: [
+          "بازهای پورینی شامل آدنین و گوانین؛ بازهای پیریمیدینی شامل تیمین و سیتوزین",
+          "بازهای پورینی شامل آدنین و تیمین؛ بازهای پیریمیدینی شامل گوانین و سیتوزین",
+          "بازهای پورینی تک‌حلقه‌ای و بازهای پیریمیدینی دوحلقه‌ای هستند",
+          "تیمین و گوانین جزء بازهای دوحلقه‌ای پورینی دسته‌بندی می‌شوند"
+        ],
+        correct_index: 0,
+        source_line: "L4",
+        explanation: "آدنین و گوانین بازهای دوحلقه‌ای پورینی و تیمین و سیتوزین بازهای تک‌حلقه‌ای پیریمیدینی هستند."
+      },
+      {
+        id: "DQ7",
+        question: "پیوند هیدروژنی میان کدام جفت‌باز در مولکول DNA از استحکام و تعداد بیشتری برخوردار است؟",
+        options: [
+          "میان باز پورینی گوانین و باز پیریمیدینی سیتوزین (سه پیوند هیدروژنی)",
+          "میان باز پورینی آدنین و باز پیریمیدینی تیمین (سه پیوند هیدروژنی)",
+          "میان دو باز پورینی آدنین و گوانین (چهار پیوند هیدروژنی)",
+          "تعداد پیوندهای هیدروژنی در تمام جفت‌بازهای مکمل کاملاً یکسان است"
+        ],
+        correct_index: 0,
+        source_line: "L6",
+        explanation: "گوانین با سه پیوند هیدروژنی به سیتوزین و آدنین با دو پیوند هیدروژنی به تیمین متصل می‌شود."
+      },
+      {
+        id: "DQ8",
+        question: "کدام ویژگی درباره پروتئین‌های هیستون در ساختار کروماتین صحیح است؟",
+        options: [
+          "پروتئین‌هایی با خاصیت بازی هستند که در تشکیل واحدهای نوکلئوزومی نقش دارند",
+          "پروتئین‌های اسیدی هستند که به صورت تک‌تایی به دور دنا می‌پیچند",
+          "تنها در هنگام همانندسازی دنا در یاخته‌های پروکاریوتی سنتز می‌شوند",
+          "با ایجاد پیوند فسفودی‌استر به بازهای آلی متصل می‌گردند"
+        ],
+        correct_index: 0,
+        source_line: "L7",
+        explanation: "هیستون‌ها پروتئین‌های بازی (دارای بار مثبت) هستند که اکتامرهای آن‌ها هسته مرکزی نوکلئوزوم را می‌سازند."
+      },
+      {
+        id: "DQ9",
+        question: "در ساختار مارپیچ دوگانه DNA، دو رشته پلی‌نوکلئوتیدی چگونه سازمان‌یافته‌اند؟",
+        options: [
+          "به دور یک محور مرکزی پیچیده و ساختار مارپیچ دوگانه را پدید می‌آورند",
+          "به صورت کاملاً موازی و هم‌جهت بدون پیچش در کنار هم قرار دارند",
+          "توسط پیوندهای کووالانسی میان بازهای آلی به یکدیگر قفل شده‌اند",
+          "تنها در بخش‌های دارای نوکلئوزوم حالت مارپیچ به خود می‌گیرند"
+        ],
+        correct_index: 0,
+        source_line: "L2",
+        explanation: "دو رشته پلی‌نوکلئوتیدی ناهمسو به دور یک محور مرکزی فرضی پیچیده و ساختار مارپیچ دوگانه را می‌سازند."
+      },
+      {
+        id: "DQ10",
+        question: "کدام عبارت درباره پیوند فسفودی‌استر در مولکول دنا نادرست است؟",
+        options: [
+          "میان بازهای آلی مکمل در دو رشته مقابل برقرار می‌شود",
+          "نوعی پیوند کووالانسی (اشتراکی) بسیار پایدار است",
+          "میان کربن‌های ۳ پریم و ۵ پریم قندهای مجاور تشکیل می‌شود",
+          "نقش اصلی در ایجاد ستون فقرات هر رشته پلی‌نوکلئوتیدی دارد"
+        ],
+        correct_index: 0,
+        source_line: "L5",
+        explanation: "میان بازهای آلی مکمل پیوند هیدروژنی برقرار می‌شود؛ پیوند فسفودی‌استر در ستون فقرات قند-فسفات هر رشته قرار دارد."
+      }
+    ];
+
+    let clusterDetailsMap = {
+      mastery: { title: "۱. جزئیات خوشه تسلط قطعی", color: "var(--emerald)", items: [] },
+      illusion: { title: "۲. کالبدشکافی خوشه تله و توهم دانایی", color: "#ff6b81", items: [] },
+      lucky: { title: "۳. جزئیات خوشه تردید موفق (نیازمند تثبیت)", color: "var(--amber)", items: [] },
+      risk: { title: "۴. جزئیات خوشه مدیریت ریسک", color: "var(--text-muted)", items: [] }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const toFa = (n) => Number(n).toLocaleString("fa-IR");
+
+    // تابع بُر زدن گزینه‌ها تا جایگاه گزینه صحیح کاملاً تصادفی و متنوع باشد
+    function randomizeQuestionOptions(qObj) {
+      const indexed = qObj.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === qObj.correct_index
+      }));
+
+      // الگوریتم Fisher-Yates برای بُر زدن تصادفی گزینه‌ها
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+      }
+
+      return {
+        ...qObj,
+        options: indexed.map(item => item.text),
+        correct_index: indexed.findIndex(item => item.isCorrect)
+      };
+    }
+
+    // تولید تست‌های آزمایشی دقیقاً مطابق تعداد انتخاب‌شده (۳، ۵، ۸ یا ۱۰) و بر اساس گزاره‌های کاربر
+    function buildDemoQuestionsByCount(requestedCount) {
+      const userLines = (studyData && Array.isArray(studyData.lines)) ? studyData.lines : [];
+      const isDefaultDnaText = userLines.some(l => l.text && l.text.includes("آنتی‌پارالل"));
+
+      // اگر کاربر متن پیش‌فرض را اسکن کرده، از بانک ۱۰ سوالی استاندارد دقیقاً به تعداد انتخابی بردار و گزینه‌ها را بُر بزن
+      if (isDefaultDnaText || !userLines.length) {
+        const shuffledBank = [...DEMO_QUESTION_BANK].sort(() => Math.random() - 0.5);
+        return shuffledBank.slice(0, requestedCount).map((q, idx) =>
+          randomizeQuestionOptions({ ...q, id: `Q_${idx + 1}` })
+        );
+      }
+
+      // اگر کاربر متن دلخواه خودش را در صفحه اول اسکن کرده، دقیقاً به تعداد requestedCount از همان گزاره‌ها تست بساز
+      const generated = [];
+      for (let i = 0; i < requestedCount; i++) {
+        const targetLine = userLines[i % userLines.length];
+        const otherLines = userLines.filter(l => l.id !== targetLine.id);
+
+        const distractors = [
+          otherLines[0] ? `برخلاف متن مرجع، ${otherLines[0].text.replace(/\.$/, "")} به صورت معکوس عمل می‌کند.` : "این فرآیند بدون نیاز به عوامل ساختاری و به صورت خودبه‌خودی متوقف می‌شود.",
+          otherLines[1] ? `در تمامی شرایط محیطی، ${otherLines[1].text.replace(/\.$/, "")} هیچ‌گونه نقشی ندارد.` : "مکانیسم ذکرشده منحصراً در غیاب اجزای اصلی رخ می‌دهد.",
+          "بر اساس متن مرجع، هیچ‌یک از اجزای فوق در این فرآیند دخالتی ندارند."
+        ];
+
+        const rawQ = {
+          id: `CUSTOM_Q_${i + 1}`,
+          question: `بر اساس گزاره‌های استخراج‌شده از متن درسی (${targetLine.id})، کدام عبارت کاملاً صحیح و منطبق با متن است؟`,
+          options: [
+            targetLine.text,
+            distractors[0],
+            distractors[1],
+            distractors[2]
+          ],
+          correct_index: 0,
+          source_line: targetLine.id,
+          explanation: `مطابق نص صریح گزاره ${targetLine.id}، گزینه صحیح عیناً بیانگر مفهوم علمی متن است و سایر گزینه‌ها دارای تحریف قیدی هستند.`
+        };
+
+        generated.push(randomizeQuestionOptions(rawQ));
+      }
+      return generated;
+    }
+
+    document.addEventListener("mousemove", (e) => {
+      const aura = $("cursor-aura");
+      if (aura) {
+        aura.style.left = e.clientX + "px";
+        aura.style.top = e.clientY + "px";
+      }
+    });
+
+    function toast(msg, type = "ok") {
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      el.innerHTML = `${type === "ok" ? SVG.check : SVG.alert}<span>${msg}</span>`;
+      $("toast-host").appendChild(el);
+      setTimeout(() => el.remove(), 3800);
+    }
+
+    function adjustFont(delta) {
+      fontScale = Math.min(1.28, Math.max(0.84, fontScale + delta));
+      document.documentElement.style.setProperty("--font-scale", fontScale.toFixed(2));
+    }
+
+    function updateThemeBtnUI() {
+      const theme = document.documentElement.getAttribute("data-theme");
+      $("btn-theme-toggle").innerHTML = theme === "dark"
+        ? `${SVG.sun}<span>تم شیری</span>`
+        : `${SVG.moon}<span>تم تاریک</span>`;
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      updateThemeBtnUI();
+      try { localStorage.setItem("landa_theme", next); } catch (_) {}
+    }
+
+    function setEngineMode(mode) {
+      engineMode = mode;
+      $("mode-demo").classList.toggle("active", mode === "demo");
+      $("mode-live").classList.toggle("active", mode === "live");
+      toast(mode === "demo" ? "حالت آزمایشی فعال شد (بدون مصرف توکن)." : "حالت اتصال به سرور واقعی فعال شد.", "ok");
+    }
+
+    (function init() {
+      try {
+        const savedTheme = localStorage.getItem("landa_theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+        updateThemeBtnUI();
+
+        const raw = localStorage.getItem("landa_study_data");
+        if (raw) {
+          studyData = JSON.parse(raw);
+          const count = (studyData.lines || []).length;
+          $("source-count-badge").textContent = `${toFa(count)} گزاره استنادی آماده ارزیابی`;
+        } else {
+          $("source-count-badge").textContent = "پایگاه دانش یافت نشد (امکان تست در حالت آزمایشی فعال است)";
+        }
+
+        const savedProgress = localStorage.getItem("landa_exam_progress");
+        if (savedProgress) {
+          const prog = JSON.parse(savedProgress);
+          if (prog.remaining_red_lines && prog.remaining_red_lines.length > 0) {
+            $("header-remedial-btn").style.display = "inline-flex";
+          }
+        }
+      } catch (_) {}
+    })();
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeClusterModal();
+    });
+
+    function selectMode(mode, btn) {
+      selectedMode = mode;
+      btn.parentElement.querySelectorAll(".toggle-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function selectNegative(isActive, btn) {
+      hasNegativeMarking = isActive;
+      btn.parentElement.querySelectorAll(".toggle-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function startTimer(seconds) {
+      stopTimer();
+      remainingSeconds = seconds;
+      const pill = $("timer-display");
+      pill.style.display = "inline-flex";
+      pill.classList.remove("danger");
+
+      const updateDisplay = () => {
+        const mins = Math.floor(remainingSeconds / 60).toString().padStart(2, "0");
+        const secs = (remainingSeconds % 60).toString().padStart(2, "0");
+        $("timer-text").textContent = `${mins}:${secs}`;
+        if (remainingSeconds <= 30) pill.classList.add("danger");
+      };
+
+      updateDisplay();
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateDisplay();
+        if (remainingSeconds <= 0) {
+          stopTimer();
+          toast("زمان آزمون به پایان رسید. پاسخ‌برگ به صورت خودکار ثبت شد.", "error");
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = null;
+      $("timer-display").style.display = "none";
+    }
+
+    async function generateExam() {
+      stopTimer();
+      redLineIds.clear();
+      failedTrapsHistory = [];
+
+      const count = parseInt($("q-count").value, 10) || 5;
+      $("btn-generate").disabled = true;
+      $("loader").classList.add("show");
+
+      try {
+        if (engineMode === "demo") {
+          await new Promise(r => setTimeout(r, 650));
+          examQuestions = buildDemoQuestionsByCount(count);
+        } else {
+          if (!studyData || !studyData.lines || !studyData.lines.length) {
+            throw new Error("پایگاه دانش خالی است. لطفاً ابتدا در صفحه اصلی متنی را استخراج کنید.");
+          }
+          const res = await fetch(`${API_BASE}/exam/generate`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              lines: studyData.lines,
+              highlights: studyData.highlights || [],
+              style: "konkur",
+              count: count
+            })
+          });
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.detail || "خطا در برقراری ارتباط با سرور");
+          }
+          const data = await res.json();
+          examQuestions = (data.questions || []).map(q => randomizeQuestionOptions(q));
+        }
+
+        userAnswers = {};
+        isSubmitted = false;
+
+        examQuestions.forEach(q => {
+          userAnswers[q.id] = { selected: null, confidence: "sure", locked: false };
+        });
+
+        $("score-panel").classList.remove("show");
+        $("gauge-needle").style.transform = "rotate(-90deg)";
+        renderQuestions();
+        $("btn-submit-exam").style.display = examQuestions.length ? "inline-flex" : "none";
+
+        if (selectedMode === "exam" && examQuestions.length) {
+          startTimer(examQuestions.length * 45);
+        }
+        toast(`دفترچه آزمون با ${toFa(examQuestions.length)} پرسش و چینش تصادفی گزینه‌ها آماده شد.`, "ok");
+      } catch (err) {
+        toast(err.message, "error");
+      } finally {
+        $("btn-generate").disabled = false;
+        $("loader").classList.remove("show");
+      }
+    }
+
+    function renderQuestions() {
+      const container = $("questions-container");
+      container.innerHTML = "";
+
+      examQuestions.forEach((q, idx) => {
+        const state = userAnswers[q.id];
+        const sourceLineObj = studyData ? (studyData.lines || []).find(l => l.id === q.source_line) : null;
+        const sourceText = sourceLineObj ? sourceLineObj.text : "متن گزاره مرجع در پایگاه دانش ثبت شده است.";
+
+        const revealThisQuestion = isSubmitted || (selectedMode === "training" && state.locked);
+
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const optionsHtml = q.options.map((opt, optIdx) => {
+          let cls = "opt-btn";
+          if (!revealThisQuestion && state.selected === optIdx) {
+            cls += " selected";
+          } else if (revealThisQuestion) {
+            if (optIdx === q.correct_index) cls += " correct";
+            else if (state.selected === optIdx && optIdx !== q.correct_index) cls += " wrong";
+          }
+
+          return `
+            <button type="button" class="${cls}" ${revealThisQuestion ? "disabled" : ""} onclick="chooseOption('${q.id}', ${optIdx})">
+              <span class="opt-num">${toFa(optIdx + 1)}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join("");
+
+        const clearBtnHtml = (!revealThisQuestion && state.selected !== null)
+          ? `<button type="button" class="clear-choice-btn" onclick="clearOption('${q.id}')">${SVG.x}<span>حذف انتخاب (ثبت به عنوان نزده)</span></button>`
+          : "";
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-badge">${SVG.target}<span>پرسش ${toFa(idx + 1)} از ${toFa(examQuestions.length)}</span></span>
+            <span class="q-badge" style="color: #ff8598; border-color: rgba(255,30,66,0.3);">سطح استاندارد کنکوری</span>
+          </div>
+          <div class="q-text">${q.question}</div>
+          <div class="options-grid">${optionsHtml}</div>
+          ${clearBtnHtml}
+          
+          <div class="confidence-bar">
+            <span class="conf-label">${SVG.help}<span>سطح اطمینان شما نسبت به این پاسخ:</span></span>
+            <div class="conf-btns">
+              <button type="button" class="conf-btn sure ${state.confidence === 'sure' ? 'active' : ''}" 
+                ${revealThisQuestion ? "disabled" : ""} onclick="setConfidence('${q.id}', 'sure')">
+                ${SVG.check}<span>اطمینان کامل</span>
+              </button>
+              <button type="button" class="conf-btn unsure ${state.confidence === 'unsure' ? 'active' : ''}" 
+                ${revealThisQuestion ? "disabled" : ""} onclick="setConfidence('${q.id}', 'unsure')">
+                ${SVG.help}<span>همراه با تردید</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="analysis-box ${revealThisQuestion ? 'show' : ''}">
+            <div><strong>تحلیل آموزشی و بررسی دام طراح:</strong> ${q.explanation || 'بررسی دقیق قیدها و مفهوم خط منبع.'}</div>
+            <div class="source-quote"><strong>استناد مستقیم از متن (${q.source_line}):</strong> «${sourceText}»</div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qId, optIdx) {
+      if (isSubmitted) return;
+      const state = userAnswers[qId];
+      if (selectedMode === "training" && state.locked) return;
+
+      state.selected = optIdx;
+      if (selectedMode === "training") state.locked = true;
+      renderQuestions();
+    }
+
+    function clearOption(qId) {
+      if (isSubmitted) return;
+      userAnswers[qId].selected = null;
+      renderQuestions();
+    }
+
+    function setConfidence(qId, level) {
+      if (isSubmitted) return;
+      if (selectedMode === "training" && userAnswers[qId].locked) return;
+      userAnswers[qId].confidence = level;
+      renderQuestions();
+    }
+
+    function submitExam() {
+      stopTimer();
+      isSubmitted = true;
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      let blankCount = 0;
+
+      redLineIds.clear();
+      failedTrapsHistory = [];
+
+      clusterDetailsMap.mastery.items = [];
+      clusterDetailsMap.illusion.items = [];
+      clusterDetailsMap.lucky.items = [];
+      clusterDetailsMap.risk.items = [];
+
+      examQuestions.forEach((q, idx) => {
+        const ans = userAnswers[q.id];
+        const label = `پرسش ${toFa(idx + 1)}`;
+        const sourceLineObj = studyData ? (studyData.lines || []).find(l => l.id === q.source_line) : null;
+        const sourceText = sourceLineObj ? sourceLineObj.text : "متن منبع ثبت شده است.";
+
+        const detailObj = {
+          index: idx + 1,
+          label: label,
+          question: q.question,
+          options: q.options,
+          selected: ans.selected,
+          correct_index: q.correct_index,
+          confidence: ans.confidence,
+          explanation: q.explanation || "بررسی دقیق قیدها و مفهوم خط منبع.",
+          source_line: q.source_line,
+          source_text: sourceText,
+          statusText: ""
+        };
+
+        if (ans.selected === null) {
+          blankCount++;
+          redLineIds.add(q.source_line);
+          detailObj.tag = `${label} (نزده)`;
+          detailObj.statusText = "بدون پاسخ (نیازمند مرور)";
+          clusterDetailsMap.risk.items.push(detailObj);
+        } else if (ans.selected === q.correct_index) {
+          correctCount++;
+          if (ans.confidence === "sure") {
+            detailObj.tag = label;
+            detailObj.statusText = "پاسخ صحیح با اطمینان کامل";
+            clusterDetailsMap.mastery.items.push(detailObj);
+          } else {
+            redLineIds.add(q.source_line);
+            detailObj.tag = label;
+            detailObj.statusText = "پاسخ صحیح همراه با تردید";
+            clusterDetailsMap.lucky.items.push(detailObj);
+          }
+        } else {
+          wrongCount++;
+          redLineIds.add(q.source_line);
+          failedTrapsHistory.push(`${q.source_line}: ${q.explanation}`);
+          if (ans.confidence === "sure") {
+            detailObj.tag = `${label} [دام]`;
+            detailObj.statusText = "خطای دام قیدی (انتخاب نادرست با اطمینان کامل)";
+            clusterDetailsMap.illusion.items.push(detailObj);
+          } else {
+            detailObj.tag = `${label} (نادرست)`;
+            detailObj.statusText = "پاسخ نادرست همراه با تردید";
+            clusterDetailsMap.risk.items.push(detailObj);
+          }
+        }
+      });
+
+      baseExamStats = {
+        total: examQuestions.length || 1,
+        correct: correctCount,
+        wrong: wrongCount,
+        blank: blankCount
+      };
+
+      updateDashboardAndGauge();
+      renderRemedialBanner();
+      renderQuestions();
+      $("btn-submit-exam").style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateDashboardAndGauge() {
+      const { total, correct, wrong, blank } = baseExamStats;
+      const rawPercent = Math.round(((correct / total) * 100) * 10) / 10;
+      const netPercent = Math.round(((((correct * 3) - wrong) / (total * 3)) * 100) * 10) / 10;
+
+      const finalPercent = hasNegativeMarking ? netPercent : rawPercent;
+      const penaltyLoss = hasNegativeMarking ? Math.round((rawPercent - netPercent) * 10) / 10 : 0;
+      const calculatedTaraz = Math.max(3500, Math.min(12500, Math.round(5800 + (finalPercent * 64))));
+
+      try {
+        localStorage.setItem("landa_exam_progress", JSON.stringify({
+          taraz: calculatedTaraz,
+          percent: finalPercent,
+          has_negative: hasNegativeMarking,
+          stats: baseExamStats,
+          remaining_red_lines: Array.from(redLineIds),
+          failed_traps: failedTrapsHistory,
+          remedial_loops: 0,
+          updated_at: new Date().toISOString()
+        }));
+      } catch (_) {}
+
+      $("res-taraz").textContent = toFa(calculatedTaraz);
+      $("res-percent").textContent = `${finalPercent}%`;
+      $("res-percent").style.color = finalPercent < 0 ? "#ff6b81" : (finalPercent >= 55 ? "var(--emerald)" : "var(--amber)");
+
+      $("res-penalty-info").textContent = hasNegativeMarking
+        ? `کسر درصد بابت پاسخ‌های نادرست: ${penaltyLoss > 0 ? '-' + penaltyLoss + '%' : '۰٪'}`
+        : `محاسبه نمره منفی غیرفعال است`;
+
+      $("res-breakdown").textContent = `${toFa(correct)} درست | ${toFa(wrong)} غلط | ${toFa(blank)} نزده`;
+      $("res-raw-compare").textContent = `درصد خام (بدون نمره منفی): ${rawPercent}%`;
+
+      const badge = $("res-cluster-badge");
+      const rankLabel = $("res-taraz-rank");
+      if (finalPercent >= 80) {
+        badge.textContent = "سطح ممتاز: تسلط کامل و آماده رقابت";
+        badge.style.background = "var(--emerald-bg)";
+        badge.style.color = "var(--emerald)";
+        rankLabel.textContent = "جایگاه برتر علمی";
+      } else if (finalPercent >= 55) {
+        badge.textContent = "سطح رقابتی: عملکرد مطلوب و قابل ارتقا";
+        badge.style.background = "rgba(56, 189, 248, 0.14)";
+        badge.style.color = "var(--sky)";
+        rankLabel.textContent = "بالاتر از میانگین داوطلبان";
+      } else if (finalPercent >= 30) {
+        badge.textContent = "سطح میانی: نیازمند حذف خطاهای قیدی";
+        badge.style.background = "var(--amber-bg)";
+        badge.style.color = "var(--amber)";
+        rankLabel.textContent = "نیازمند تمرین هدفمند";
+      } else {
+        badge.textContent = "منطقه هشدار: آسیب‌پذیر در برابر دام‌های طراح";
+        badge.style.background = "var(--crimson-bg)";
+        badge.style.color = "#ff6b81";
+        rankLabel.textContent = "ضرورت ورود به کلینیک جبرانی";
+      }
+
+      fillCluster("c-mastery", "mastery");
+      fillCluster("c-illusion", "illusion");
+      fillCluster("c-lucky", "lucky");
+      fillCluster("c-risk", "risk");
+
+      $("score-panel").classList.add("show");
+
+      const minPct = -33.33;
+      const maxPct = 100;
+      const clamped = Math.max(minPct, Math.min(maxPct, finalPercent));
+      const normalized = (clamped - minPct) / (maxPct - minPct);
+      const targetAngle = -90 + (normalized * 180);
+
+      setTimeout(() => {
+        $("gauge-needle").style.transform = `rotate(${targetAngle}deg)`;
+      }, 120);
+    }
+
+    function renderRemedialBanner() {
+      const panel = $("remedial-panel");
+      const listEl = $("red-lines-list");
+      const btn = $("btn-start-remedial");
+      const title = $("remedial-banner-title");
+      const desc = $("remedial-banner-desc");
+
+      panel.classList.add("show");
+
+      if (redLineIds.size > 0) {
+        panel.classList.remove("mastered");
+        title.innerHTML = `${SVG.alert}<span>${toFa(redLineIds.size)} خط قرمز شناسایی شد (نیازمند بازآموزی هدفمند)</span>`;
+        desc.innerHTML = `گزاره‌های زیر در این آزمون با خطا یا تردید همراه بوده‌اند. با ورود به کلینیک جبرانی، پرسش‌های جدیدی با تغییر زاویه دید صرفاً از همین گزاره‌ها طراحی می‌شود تا تسلط قطعی شما تثبیت گردد.`;
+
+        listEl.innerHTML = Array.from(redLineIds).map(id => {
+          const lineObj = studyData ? (studyData.lines || []).find(l => l.id === id) : null;
+          const shortText = lineObj ? lineObj.text.slice(0, 58) + "..." : "گزاره نیازمند بازبینی";
+          return `<span class="red-line-chip">${SVG.target}<span>${id}: ${shortText}</span></span>`;
+        }).join("");
+
+        btn.style.display = "inline-flex";
+        btn.innerHTML = `${SVG.target}<span>ورود به صفحه کلینیک آزمون جبرانی (${toFa(redLineIds.size)} خط قرمز)</span>`;
+        btn.onclick = () => { window.location.href = "remedial.html"; };
+        $("header-remedial-btn").style.display = "inline-flex";
+      } else {
+        panel.classList.add("mastered");
+        title.innerHTML = `${SVG.check}<span>تسلط ۱۰۰٪ بر تمامی گزاره‌ها حاصل شد</span>`;
+        desc.textContent = "تمامی پرسش‌ها با اطمینان کامل و بدون هیچ‌گونه خطای علمی پاسخ داده شدند.";
+        listEl.innerHTML = "";
+        btn.style.display = "none";
+        $("header-remedial-btn").style.display = "none";
+      }
+    }
+
+    function fillCluster(prefix, clusterKey) {
+      const list = clusterDetailsMap[clusterKey].items;
+      $(`${prefix}-num`).textContent = toFa(list.length);
+      const container = $(`${prefix}-tags`);
+      if (!list.length) {
+        container.innerHTML = `<span class="c-tag" style="opacity:0.5;">موردی ثبت نشد</span>`;
+      } else {
+        container.innerHTML = list.map((item, idx) => 
+          `<span class="c-tag" onclick="event.stopPropagation(); openClusterModal('${clusterKey}', ${idx})">${item.tag}</span>`
+        ).join("");
+      }
+    }
+
+    function openClusterModal(clusterKey, focusItemIdx = null) {
+      const cluster = clusterDetailsMap[clusterKey];
+      if (!cluster) return;
+
+      const titleEl = $("modal-title");
+      titleEl.textContent = cluster.title;
+      titleEl.style.color = cluster.color;
+
+      const bodyEl = $("modal-body");
+      if (!cluster.items.length) {
+        bodyEl.innerHTML = `<div style="text-align:center; padding: 24px; color: var(--text-muted); font-size: 0.9rem;">هیچ پرسشی در این خوشه ثبت نشده است.</div>`;
+      } else {
+        bodyEl.innerHTML = cluster.items.map((item, idx) => {
+          const userOptText = item.selected !== null
+            ? `گزینه ${toFa(item.selected + 1)}: ${item.options[item.selected]}`
+            : "بدون پاسخ (نزده)";
+          const correctOptText = `گزینه ${toFa(item.correct_index + 1)}: ${item.options[item.correct_index]}`;
+          const isUserWrong = item.selected !== null && item.selected !== item.correct_index;
+          const highlightBorder = focusItemIdx === idx ? `border: 2px solid ${cluster.color};` : "";
+
+          return `
+            <div class="detail-item" style="${highlightBorder}">
+              <div class="detail-q-head">
+                <span>${item.tag} — ${item.statusText}</span>
+                <span>اطمینان: ${item.confidence === 'sure' ? 'اطمینان کامل' : 'همراه با تردید'}</span>
+              </div>
+              <div class="detail-q-text">${item.question}</div>
+              <div class="detail-choices">
+                <div class="choice-pill ${isUserWrong ? 'user-wrong' : ''}">
+                  <strong>انتخاب شما:</strong> ${userOptText}
+                </div>
+                <div class="choice-pill right-ans">
+                  <strong>پاسخ صحیح:</strong> ${correctOptText}
+                </div>
+              </div>
+              <div class="detail-trap-box">
+                <strong>تحلیل آموزشی و علت دام طراح:</strong> ${item.explanation}
+              </div>
+              <div class="detail-source-box">
+                <strong>استناد مستقیم از متن (${item.source_line}):</strong> «${item.source_text}»
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      $("cluster-modal").classList.add("show");
+    }
+
+    function closeClusterModal() { $("cluster-modal").classList.remove("show"); }
+    function closeModalOnBackdrop(e) { if (e.target.id === "cluster-modal") closeClusterModal(); }
+
+    function resetExam() {
+      stopTimer();
+      isSubmitted = false;
+      redLineIds.clear();
+      examQuestions = [];
+      $("questions-container").innerHTML = "";
+      $("score-panel").classList.remove("show");
+      $("remedial-panel").classList.remove("show");
+      $("btn-submit-exam").style.display = "none";
+      $("gauge-needle").style.transform = "rotate(-90deg)";
+    }
+  </script>
+</body>
+</html>
